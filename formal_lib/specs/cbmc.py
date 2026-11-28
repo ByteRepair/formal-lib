@@ -27,6 +27,11 @@ cbmc_spec: IssueRegexSpec = IssueRegexSpec(
     message=format_match(
         lambda v: re.sub(r"\s*\n\s*", ". The Violated Property is: ", v)
     )(r"(?s).*Violated property:\n\s+[^\n]+\n\s+(.+?(?:\n\s+.+?)?)$"),
+    # `Trace for main.unwind.0:` -> id "main.unwind.0", class "unwind". Greedy `.+`
+    # spans function names with spaces. The `Counterexample:` header (--stop-on-fail)
+    # names no property, so both stay None there.
+    property_id=r"^Trace for (.+):$",
+    claim_kind=r"^Trace for .+\.([A-Za-z][\w-]*)\.\d+:$",
     # Always "error" — "Violated property" doesn't match IssueSeverities, triggers fallback.
     severity=r"(Violated property)",
     stack_trace_spec=StackTraceRegexSpec(

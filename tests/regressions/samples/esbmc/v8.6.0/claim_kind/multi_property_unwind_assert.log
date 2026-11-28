@@ -1,0 +1,69 @@
+[CONFIG] loaded show-stacktrace = true
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing loop_assert.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.115s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Not unwinding loop 3 iteration 1   file loop_assert.c line 7 column 3 function main
+Symex completed in: 0.000s (20 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 15 assignments)
+Generated 2 VCC(s), 2 remaining after simplification (5 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'assertion n != 5 at file loop_assert.c line 5 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file loop_assert.c line 4 column 3 function main thread 0
+----------------------------------------------------
+  n = 5 (00000000 00000000 00000000 00000101)
+
+State 2 file loop_assert.c line 5 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file loop_assert.c line 5 column 3 function main
+Stack trace:
+  c:@F@main at file loop_assert.c line 3 column 1
+  assertion n != 5
+  n != 5
+
+Slicing time: 0.000s (removed 2 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'unwinding assertion loop 3 at file loop_assert.c line 7 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file loop_assert.c line 7 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file loop_assert.c line 7 column 3 function main
+Stack trace:
+  c:@F@main at file loop_assert.c line 3 column 1
+  unwinding assertion loop 3
+
+BMC program time: 0.002s
+
+** Results:
+loop_assert.c, function main
+  FAILED       [main.assertion.1]  line 5  assertion n != 5
+  FAILED       [main.assertion.2]  line 7  unwinding assertion loop 3
+
+** 2 of 2 properties failed
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.000s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

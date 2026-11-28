@@ -1,0 +1,645 @@
+Kani Rust Verifier 0.67.0 (standalone)
+warning: Found the following unsupported constructs:
+             - caller_location (1)
+             - foreign function (1)
+         
+         Verification will fail if one or more of these constructs is reachable.
+         See https://model-checking.github.io/kani/rust-feature-support.html for more details.
+
+warning: 1 warning emitted
+
+Checking harness check_loop...
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Reading GOTO program from file /tmp/kcap/kani_unwind__RNvCs6Oqv472IID4_11kani_unwind10check_loop.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file kani_unwind.rs line 6 column 14 function check_loop thread 0
+Unwinding loop _RNvCs6Oqv472IID4_11kani_unwind10check_loop.0 iteration 1 file kani_unwind.rs line 6 column 5 function check_loop thread 0
+aborting path on assume(false) at file kani_unwind.rs line 6 column 14 function check_loop thread 0
+Not unwinding loop _RNvCs6Oqv472IID4_11kani_unwind10check_loop.0 iteration 2 file kani_unwind.rs line 6 column 5 function check_loop thread 0
+Runtime Symex: 0.0231015s
+size of program expression: 487 steps
+slicing removed 284 assignments
+Generated 59 VCC(s), 9 remaining after simplification
+Runtime Postprocess Equation: 0.000145602s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.00136655s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 5.201e-06s
+Solving with CaDiCaL 2.0.0
+677 variables, 906 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 8.2973e-05s
+Runtime decision procedure: 0.0015706s
+Building error trace
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+678 variables, 907 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 8.3111e-05s
+Runtime decision procedure: 0.000116235s
+Building error trace
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+679 variables, 908 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 1.5589e-05s
+Runtime decision procedure: 4.0759e-05s
+
+** Results:
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.1] line 1903 dereference failure: pointer NULL in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.2] line 1903 dereference failure: pointer invalid in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.3] line 1903 dereference failure: deallocated dynamic object in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.4] line 1903 dereference failure: dead object in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.5] line 1903 dereference failure: pointer outside object bounds in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.6] line 1903 dereference failure: invalid integer address in *self: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.7] line 1903 dereference failure: pointer NULL in *other: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.8] line 1903 dereference failure: pointer invalid in *other: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.9] line 1903 dereference failure: deallocated dynamic object in *other: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.10] line 1903 dereference failure: dead object in *other: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.11] line 1903 dereference failure: pointer outside object bounds in *other: SUCCESS
+[std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt.pointer_dereference.12] line 1903 dereference failure: invalid integer address in *other: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/fmt/mod.rs function std::fmt::Arguments::<'_>::from_str
+[std::fmt::Arguments::<'_>::from_str.assertion.1] line 820 [KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_0] attempt to shift left with overflow: SUCCESS
+[std::fmt::Arguments::<'_>::from_str.reachability_check.1] line 820 KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_0: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/intrinsics/mod.rs function core::panicking::panic_nounwind_fmt
+[core::panicking::panic_nounwind_fmt.sanity_check.1] line 2449 Kani-internal sanity check: Unexpected return from Never function. Please report failures:
+https://github.com/model-checking/kani/issues/new?template=bug_report.md: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.1] line 766 dereference failure: pointer NULL in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.2] line 766 dereference failure: pointer invalid in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.3] line 766 dereference failure: deallocated dynamic object in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.4] line 766 dereference failure: dead object in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.5] line 766 dereference failure: pointer outside object bounds in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.6] line 766 dereference failure: invalid integer address in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.7] line 768 dereference failure: pointer NULL in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.8] line 768 dereference failure: pointer invalid in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.9] line 768 dereference failure: deallocated dynamic object in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.10] line 768 dereference failure: dead object in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.11] line 768 dereference failure: pointer outside object bounds in self->start: SUCCESS
+[<std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next.pointer_dereference.12] line 768 dereference failure: invalid integer address in self->start: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs function core::num::<impl u8>::unchecked_add
+[core::num::<impl u8>::unchecked_add.arithmetic_overflow.1] line 729 attempt to compute `unchecked_add` which would overflow: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panic/location.rs function std::panic::Location::<'_>::caller
+[std::panic::Location::<'_>::caller.unsupported_construct.1] line 147 caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/panicking.rs function core::panicking::panic_nounwind_fmt::runtime
+[core::panicking::panic_nounwind_fmt::runtime.unsupported_construct.1] line 110 call to foreign "Rust" function `_RNvCs1hStedNDpZ2_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose: SUCCESS
+[core::panicking::panic_nounwind_fmt::runtime.sanity_check.1] line 122 Kani-internal sanity check: Unexpected return from Never function. Please report failures:
+https://github.com/model-checking/kani/issues/new?template=bug_report.md: SUCCESS
+
+/home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ub_checks.rs function core::num::<impl u8>::unchecked_add::precondition_check
+[core::num::<impl u8>::unchecked_add::precondition_check.sanity_check.1] line 73 Kani-internal sanity check: Unexpected return from Never function. Please report failures:
+https://github.com/model-checking/kani/issues/new?template=bug_report.md: SUCCESS
+
+kani_unwind.rs function check_loop
+[check_loop.unreachable.1] line 6 unreachable code: SUCCESS
+[check_loop.unwind.0] line 6 unwinding assertion loop 0: FAILURE
+[check_loop.assertion.1] line 7 [KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_1] attempt to add with overflow: SUCCESS
+[check_loop.reachability_check.1] line 7 KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_1: FAILURE
+[check_loop.assertion.2] line 9 [KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_2] assertion failed: s < 1000: SUCCESS
+[check_loop.reachability_check.2] line 9 KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_2: FAILURE
+
+Trace for check_loop.unwind.0:
+
+State 12 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 349 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 13 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 350 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani16any_raw_internalhECs6Oqv472IID4_11kani_unwind=3 (00000011)
+
+State 15 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 39 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 16 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 40 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs7_Cs1xmhYfHElKw_4kanihNtB5_9Arbitrary3any=3 (00000011)
+
+State 18 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 278 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 19 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 279 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani3anyhECs6Oqv472IID4_11kani_unwind=3 (00000011)
+
+State 21 file kani_unwind.rs function check_loop line 4 thread 0
+----------------------------------------------------
+  n=3 (00000011)
+
+State 22 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_4.end=3 (00000011)
+
+State 25 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  self.end=3 (00000011)
+
+State 26 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 320 thread 0
+----------------------------------------------------
+  var_0.end=3 (00000011)
+
+State 27 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 321 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXNtNtNtCsci0VKyKEi6N_4core4iter6traits7collectINtNtNtB8_3ops5range5RangehENtB2_12IntoIterator9into_iterCsknR446AgNBH_11miniz_oxide.end=3 (00000011)
+
+State 29 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_3.end=3 (00000011)
+
+State 30 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  iter.end=3 (00000011)
+
+State 37 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_4=3 (00000011)
+
+State 38 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_0=TRUE (00000001)
+
+State 39 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXsW_NtNtCsci0VKyKEi6N_4core3cmp5implshNtB7_10PartialOrd2lt=TRUE (00000001)
+
+State 41 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 765 thread 0
+----------------------------------------------------
+  var_2=TRUE (00000001)
+
+State 55 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.case=1 (00000001)
+
+State 56 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.cases.Some.0=0 (00000000)
+
+State 58 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.case=1 (00000001)
+
+State 59 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=0 (00000000)
+
+State 60 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.case=1 (00000001)
+
+State 61 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.cases.Some.0=0 (00000000)
+
+State 63 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.case=1 (00000001)
+
+State 64 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.cases.Some.0=0 (00000000)
+
+State 65 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_8=1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 70 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  i=0 (00000000)
+
+State 71 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_10=0 (00000000 00000000 00000000 00000000)
+
+State 72 function check_loop thread 0
+----------------------------------------------------
+  temp_0.result=0 (00000000 00000000 00000000 00000000)
+
+State 73 function check_loop thread 0
+----------------------------------------------------
+  tmp_statement_expression.0=0 (00000000 00000000 00000000 00000000)
+
+State 74 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_11.0=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file kani_unwind.rs function check_loop line 7 thread 0
+  KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_1
+  FALSE
+
+
+State 76 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  s=0 (00000000 00000000 00000000 00000000)
+
+State 84 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_3=1 (00000001)
+
+State 85 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_4=3 (00000011)
+
+State 86 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_0=TRUE (00000001)
+
+State 87 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXsW_NtNtCsci0VKyKEi6N_4core3cmp5implshNtB7_10PartialOrd2lt=TRUE (00000001)
+
+State 89 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 765 thread 0
+----------------------------------------------------
+  var_2=TRUE (00000001)
+
+State 91 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 766 thread 0
+----------------------------------------------------
+  old=1 (00000001)
+
+State 94 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 768 thread 0
+----------------------------------------------------
+  start=1 (00000001)
+
+State 97 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <u8 as std::iter::Step>::forward_unchecked line 206 thread 0
+----------------------------------------------------
+  self=1 (00000001)
+
+State 103 function core::num::<impl u8>::unchecked_add thread 0
+----------------------------------------------------
+  temp_0.overflowed=FALSE (0)
+
+State 107 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 769 thread 0
+----------------------------------------------------
+  temp_0.cases.Some.0=1 (00000001)
+
+State 108 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 769 thread 0
+----------------------------------------------------
+  tmp_statement_expression.cases.Some.0=1 (00000001)
+
+State 109 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 769 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=1 (00000001)
+
+State 111 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.case=1 (00000001)
+
+State 112 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.cases.Some.0=1 (00000001)
+
+State 114 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.case=1 (00000001)
+
+State 115 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=1 (00000001)
+
+State 116 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.case=1 (00000001)
+
+State 117 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.cases.Some.0=1 (00000001)
+
+State 119 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.case=1 (00000001)
+
+State 120 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.cases.Some.0=1 (00000001)
+
+State 121 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_8=1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 126 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  i=1 (00000001)
+
+State 127 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_10=1 (00000000 00000000 00000000 00000001)
+
+State 128 function check_loop thread 0
+----------------------------------------------------
+  temp_0.overflowed=FALSE (0)
+
+State 129 function check_loop thread 0
+----------------------------------------------------
+  tmp_statement_expression.1=FALSE (00000000)
+
+State 130 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_11.1=FALSE (00000000)
+
+Violated property:
+  file kani_unwind.rs function check_loop line 7 thread 0
+  KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_1
+  FALSE
+
+
+Assumption:
+  file kani_unwind.rs line 7 column 9 function check_loop
+  !(var_11.1 != FALSE)
+
+Violated property:
+  file kani_unwind.rs function check_loop line 6 thread 0
+  unwinding assertion loop 0
+
+
+
+Trace for check_loop.reachability_check.1:
+
+State 12 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 349 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 13 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 350 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani16any_raw_internalhECs6Oqv472IID4_11kani_unwind=3 (00000011)
+
+State 15 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 39 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 16 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 40 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs7_Cs1xmhYfHElKw_4kanihNtB5_9Arbitrary3any=3 (00000011)
+
+State 18 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 278 thread 0
+----------------------------------------------------
+  var_0=3 (00000011)
+
+State 19 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 279 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani3anyhECs6Oqv472IID4_11kani_unwind=3 (00000011)
+
+State 21 file kani_unwind.rs function check_loop line 4 thread 0
+----------------------------------------------------
+  n=3 (00000011)
+
+State 22 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_4.end=3 (00000011)
+
+State 25 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  self.end=3 (00000011)
+
+State 26 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 320 thread 0
+----------------------------------------------------
+  var_0.end=3 (00000011)
+
+State 27 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 321 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXNtNtNtCsci0VKyKEi6N_4core4iter6traits7collectINtNtNtB8_3ops5range5RangehENtB2_12IntoIterator9into_iterCsknR446AgNBH_11miniz_oxide.end=3 (00000011)
+
+State 29 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_3.end=3 (00000011)
+
+State 30 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  iter.end=3 (00000011)
+
+State 37 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_4=3 (00000011)
+
+State 38 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_0=TRUE (00000001)
+
+State 39 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXsW_NtNtCsci0VKyKEi6N_4core3cmp5implshNtB7_10PartialOrd2lt=TRUE (00000001)
+
+State 41 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 765 thread 0
+----------------------------------------------------
+  var_2=TRUE (00000001)
+
+State 55 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.case=1 (00000001)
+
+State 56 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.cases.Some.0=0 (00000000)
+
+State 58 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.case=1 (00000001)
+
+State 59 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=0 (00000000)
+
+State 60 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.case=1 (00000001)
+
+State 61 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.cases.Some.0=0 (00000000)
+
+State 63 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.case=1 (00000001)
+
+State 64 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.cases.Some.0=0 (00000000)
+
+State 65 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_8=1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 70 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  i=0 (00000000)
+
+State 71 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_10=0 (00000000 00000000 00000000 00000000)
+
+State 72 function check_loop thread 0
+----------------------------------------------------
+  temp_0.result=0 (00000000 00000000 00000000 00000000)
+
+State 73 function check_loop thread 0
+----------------------------------------------------
+  tmp_statement_expression.0=0 (00000000 00000000 00000000 00000000)
+
+State 74 file kani_unwind.rs function check_loop line 7 thread 0
+----------------------------------------------------
+  var_11.0=0 (00000000 00000000 00000000 00000000)
+
+Violated property:
+  file kani_unwind.rs function check_loop line 7 thread 0
+  KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_1
+  FALSE
+
+
+
+Trace for check_loop.reachability_check.2:
+
+State 12 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 349 thread 0
+----------------------------------------------------
+  var_0=0 (00000000)
+
+State 13 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any_raw_internal::<u8> line 350 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani16any_raw_internalhECs6Oqv472IID4_11kani_unwind=0 (00000000)
+
+State 15 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 39 thread 0
+----------------------------------------------------
+  var_0=0 (00000000)
+
+State 16 file /home/runner/work/kani/kani/library/kani_core/src/arbitrary.rs function <u8 as kani::Arbitrary>::any line 40 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs7_Cs1xmhYfHElKw_4kanihNtB5_9Arbitrary3any=0 (00000000)
+
+State 18 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 278 thread 0
+----------------------------------------------------
+  var_0=0 (00000000)
+
+State 19 file /home/runner/work/kani/kani/library/kani_core/src/lib.rs function kani::any::<u8> line 279 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RINvCs1xmhYfHElKw_4kani3anyhECs6Oqv472IID4_11kani_unwind=0 (00000000)
+
+State 21 file kani_unwind.rs function check_loop line 4 thread 0
+----------------------------------------------------
+  n=0 (00000000)
+
+State 22 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_4.end=0 (00000000)
+
+State 25 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  self.end=0 (00000000)
+
+State 26 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 320 thread 0
+----------------------------------------------------
+  var_0.end=0 (00000000)
+
+State 27 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/collect.rs function <std::ops::Range<u8> as std::iter::IntoIterator>::into_iter line 321 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXNtNtNtCsci0VKyKEi6N_4core4iter6traits7collectINtNtNtB8_3ops5range5RangehENtB2_12IntoIterator9into_iterCsknR446AgNBH_11miniz_oxide.end=0 (00000000)
+
+State 29 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_3.end=0 (00000000)
+
+State 30 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  iter.end=0 (00000000)
+
+State 37 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_4=0 (00000000)
+
+State 38 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  var_0=FALSE (00000000)
+
+State 39 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs function std::cmp::impls::<impl std::cmp::PartialOrd for u8>::lt line 1903 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXsW_NtNtCsci0VKyKEi6N_4core3cmp5implshNtB7_10PartialOrd2lt=FALSE (00000000)
+
+State 41 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 765 thread 0
+----------------------------------------------------
+  var_2=FALSE (00000000)
+
+State 43 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 771 thread 0
+----------------------------------------------------
+  tmp_statement_expression$0.cases.Some.0=255 (11111111)
+
+State 44 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 771 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=255 (11111111)
+
+State 45 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.case=0 (00000000)
+
+State 46 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function <std::ops::Range<u8> as std::iter::range::RangeIteratorImpl>::spec_next line 773 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs3_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtB5_17RangeIteratorImpl9spec_nextB9_.cases.Some.0=255 (11111111)
+
+State 48 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.case=0 (00000000)
+
+State 49 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 850 thread 0
+----------------------------------------------------
+  var_0.cases.Some.0=255 (11111111)
+
+State 50 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.case=0 (00000000)
+
+State 51 file /home/runner/.rustup/toolchains/nightly-2025-11-21-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/range.rs function std::iter::range::<impl std::iter::Iterator for std::ops::Range<u8>>::next line 851 thread 0
+----------------------------------------------------
+  goto_symex$$return_value$$_RNvXs4_NtNtCsci0VKyKEi6N_4core4iter5rangeINtNtNtB9_3ops5range5RangehENtNtNtB7_6traits8iterator8Iterator4nextB9_.cases.Some.0=255 (11111111)
+
+State 53 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.case=0 (00000000)
+
+State 54 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_6.cases.Some.0=255 (11111111)
+
+State 55 file kani_unwind.rs function check_loop line 6 thread 0
+----------------------------------------------------
+  var_8=0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 59 file kani_unwind.rs function check_loop line 9 thread 0
+----------------------------------------------------
+  var_16=0 (00000000 00000000 00000000 00000000)
+
+State 60 file kani_unwind.rs function check_loop line 9 thread 0
+----------------------------------------------------
+  var_15=TRUE (00000001)
+
+State 61 file /home/runner/work/kani/kani/library/std/src/lib.rs function check_loop line 44 thread 0
+----------------------------------------------------
+  var_14=FALSE (00000000)
+
+State 62 file /home/runner/work/kani/kani/library/std/src/lib.rs function check_loop line 44 thread 0
+----------------------------------------------------
+  var_13=TRUE (00000001)
+
+Violated property:
+  file kani_unwind.rs function check_loop line 9 thread 0
+  KANI_CHECK_ID_kani_unwind.4f5bf7f19d4e2b88::kani_unwind_2
+  FALSE
+
+
+
+** 3 of 38 failed (3 iterations)
+VERIFICATION FAILED
+Manual Harness Summary:
+Verification failed for - check_loop
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.

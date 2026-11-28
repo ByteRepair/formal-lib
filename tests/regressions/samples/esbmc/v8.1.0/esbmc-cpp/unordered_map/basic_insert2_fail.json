@@ -18,6 +18,8 @@
         "line_idx": 21,
         "column_idx": 4
       },
+      "property_id": null,
+      "claim_kind": null,
       "counterexample": [
         {
           "trace_index": 0,

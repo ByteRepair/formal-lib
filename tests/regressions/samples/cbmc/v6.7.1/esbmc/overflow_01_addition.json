@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.overflow.1",
+      "claim_kind": "overflow",
       "counterexample": [
         {
           "trace_index": 0,

@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "kani::rustc_intrinsics::offset::<i32, *const i32, isize>.safety_check.1",
+      "claim_kind": "safety_check",
       "counterexample": []
     }
   ],

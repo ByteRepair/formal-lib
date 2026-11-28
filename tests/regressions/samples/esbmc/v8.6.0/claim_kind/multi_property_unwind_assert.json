@@ -1,0 +1,71 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "assertion n != 5",
+      "message": "n != 5",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "loop_assert.c",
+          "name": "main",
+          "line_idx": 2
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "loop_assert.c",
+        "line_idx": 4,
+        "column_idx": 2
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "loop_assert.c",
+          "name": "main",
+          "line_idx": 3,
+          "assignment": "n = 5 (00000000 00000000 00000000 00000101)"
+        },
+        {
+          "trace_index": 1,
+          "path": "loop_assert.c",
+          "name": "main",
+          "line_idx": 4,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "unwinding assertion loop 3",
+      "message": "",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "loop_assert.c",
+          "name": "main",
+          "line_idx": 2
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "loop_assert.c",
+        "line_idx": 6,
+        "column_idx": 2
+      },
+      "property_id": null,
+      "claim_kind": "unwind",
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "loop_assert.c",
+          "name": "main",
+          "line_idx": 6,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

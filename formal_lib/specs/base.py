@@ -253,6 +253,12 @@ class IssueRegexSpec:
     header (e.g. ESBMC's ``Violated property:`` block, clang's diagnostic
     header). When set, ``Issue`` properties prefer this location over the
     stack trace's last frame."""
+    property_id: str | None = None
+    """Optional regex with one capture group for the violated property's id
+    (``Issue.property_id``). ``None`` leaves it unset."""
+    claim_kind: str | None = None
+    """Optional regex with one capture group for the violated property's class
+    (``Issue.claim_kind``). ``None`` leaves it unset."""
     success: str | None = None
     """Regex whose match confirms the run PASSED — a positive verdict line such as
     ESBMC/CBMC's ``VERIFICATION SUCCESSFUL``. Fail-closed: when set and it does not

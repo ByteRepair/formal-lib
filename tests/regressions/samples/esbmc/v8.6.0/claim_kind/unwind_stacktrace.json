@@ -1,0 +1,35 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "unwinding assertion loop 3",
+      "message": "",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 0
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "loop.c",
+        "line_idx": 2,
+        "column_idx": 2
+      },
+      "property_id": null,
+      "claim_kind": "unwind",
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

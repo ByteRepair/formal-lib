@@ -59,6 +59,13 @@ class Issue(BaseModel):
     """Explicit error-location header parsed from the verifier output, when
     the spec provides one. ``Issue`` location properties prefer this over
     the stack trace's last frame."""
+    property_id: str | None = Field(default=None)
+    """The verifier's id of the violated property (``main.unwind.0``), when
+    the issue's output names it."""
+    claim_kind: str | None = Field(default=None)
+    """Class of the violated property in the verifier's
+    ``<function>.<class>.<n>`` id grammar (``unwind``, ``assertion``,
+    ``pointer_dereference``, ...), when the spec can derive it."""
 
     # Convenience properties.
     # Location-bearing properties read from ``error_location`` when the

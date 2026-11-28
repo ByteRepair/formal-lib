@@ -13,7 +13,9 @@
         }
       ],
       "severity": "error",
-      "error_location": null
+      "error_location": null,
+      "property_id": null,
+      "claim_kind": null
     }
   ],
   "duration": 0.0

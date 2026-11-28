@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.1",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
@@ -44,6 +46,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.3",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
@@ -74,6 +78,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.4",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
@@ -104,6 +110,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.5",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
@@ -134,6 +142,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.6",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
