@@ -1,0 +1,59 @@
+Kani Rust Verifier 0.67.0 (standalone)
+Checking harness check_slice...
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Reading GOTO program from file /tmp/kcap/kani_slice__RNvCshPXRSZaubBN_10kani_slice11check_slice.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 16 object bits, 48 offset bits (user-specified)
+Starting Bounded Model Checking
+Runtime Symex: 0.0067914s
+size of program expression: 172 steps
+slicing removed 98 assignments
+Generated 18 VCC(s), 4 remaining after simplification
+Runtime Postprocess Equation: 3.5212e-05s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.000377163s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 4.824e-06s
+Solving with CaDiCaL 2.0.0
+150 variables, 145 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 6.2271e-05s
+Runtime decision procedure: 0.000498354s
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+151 variables, 146 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 1.9845e-05s
+Runtime decision procedure: 3.8442e-05s
+
+** Results:
+kani_slice.rs function <[u8] as First>::first_elem
+[<[u8] as First>::first_elem.assertion.1] line 3 [KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_0] index out of bounds: the length is less than or equal to the given index: SUCCESS
+[<[u8] as First>::first_elem.assertion.2] line 3 [KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_1] assertion failed: self[0] != 7: FAILURE
+[<[u8] as First>::first_elem.assertion.3] line 3 [KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_2] index out of bounds: the length is less than or equal to the given index: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.1] line 3 dereference failure: pointer NULL in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.2] line 3 dereference failure: pointer invalid in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.3] line 3 dereference failure: deallocated dynamic object in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.4] line 3 dereference failure: dead object in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.5] line 3 dereference failure: pointer outside object bounds in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.6] line 3 dereference failure: invalid integer address in self.data[var_7]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.7] line 3 dereference failure: pointer NULL in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.8] line 3 dereference failure: pointer invalid in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.9] line 3 dereference failure: deallocated dynamic object in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.10] line 3 dereference failure: dead object in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.11] line 3 dereference failure: pointer outside object bounds in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.pointer_dereference.12] line 3 dereference failure: invalid integer address in self.data[var_10]: SUCCESS
+[<[u8] as First>::first_elem.reachability_check.1] line 3 KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_0: FAILURE
+[<[u8] as First>::first_elem.reachability_check.2] line 3 KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_1: FAILURE
+[<[u8] as First>::first_elem.reachability_check.3] line 3 KANI_CHECK_ID_kani_slice.cfc5a3a5c7981065::kani_slice_2: FAILURE
+
+** 4 of 18 failed (3 iterations)
+VERIFICATION FAILED
+Manual Harness Summary:
+Verification failed for - check_slice
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.

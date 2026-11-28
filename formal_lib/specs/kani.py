@@ -44,8 +44,10 @@ kani_spec = replace(
     # check with status FAILURE, or the native-format `VERIFICATION:- FAILED` line (native
     # format has no such Results lines and is already correctly post-processed by Kani).
     # The pattern also gates the no-`--trace` case, where a failure produces no issues.
+    # The id prefix is a lazy `[^\n]*?`, not `[^\]]*`: function names can contain
+    # brackets (`<[u8] as First>::first_elem.assertion.2`).
     failure=(
-        r"^\[[^\]]*\.(?!reachability_check\.)[A-Za-z][\w-]*\.\d+\][^\n]*: FAILURE$"
+        r"^\[[^\n]*?\.(?!reachability_check\.)[A-Za-z][\w-]*\.\d+\] [^\n]*: FAILURE$"
         r"|^VERIFICATION:- FAILED$"
     ),
     # Same trace-block boundaries as CBMC, with two Kani adjustments:
