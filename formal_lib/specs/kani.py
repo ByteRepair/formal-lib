@@ -44,8 +44,10 @@ kani_spec = replace(
     # check with status FAILURE, or the native-format `VERIFICATION:- FAILED` line (native
     # format has no such Results lines and is already correctly post-processed by Kani).
     # The pattern also gates the no-`--trace` case, where a failure produces no issues.
+    # The id prefix is a lazy `[^\n]*?`, not `[^\]]*`: function names can contain
+    # brackets (`<[u8] as First>::first_elem.assertion.2`).
     failure=(
-        r"^\[[^\]]*\.(?!reachability_check\.)[A-Za-z][\w-]*\.\d+\][^\n]*: FAILURE$"
+        r"^\[[^\n]*?\.(?!reachability_check\.)[A-Za-z][\w-]*\.\d+\] [^\n]*: FAILURE$"
         r"|^VERIFICATION:- FAILED$"
     ),
     # Same trace-block boundaries as CBMC, with two Kani adjustments:
@@ -56,7 +58,7 @@ kani_spec = replace(
     #    a hint telling the user which flags expose the counterexample, mirroring
     #    CBMC's `--trace` hint.
     block=missing_hint("Needs --output-format old --cbmc-args --trace")(
-        r"(?:Trace for (?!\S+\.reachability_check\.)[^\n]+|Counterexample):\n"
+        r"(?:Trace for (?![^\n]+\.reachability_check\.)[^\n]+|Counterexample):\n"
         r".*?(?=Trace for [^\n]+:\n|Counterexample:\n|\*\* \d+ of \d+|\Z)"
     ),
     # Kani lowers every check to an assertion, so CBMC's first-word-of-description
