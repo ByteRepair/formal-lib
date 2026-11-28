@@ -6,6 +6,7 @@ from formal_lib.specs.base import (
     IssueRegexSpec,
     StackTraceRegexSpec,
     deepest_first,
+    format_match,
     missing_hint,
     try_patterns,
 )
@@ -62,6 +63,10 @@ def _description_pattern(*, after_stack_trace: bool, line_offset: int) -> str:
     return prefix + skip + r"[ \t]+" + _NOT_FRAME + r"([^\n]+?)[ \t]*$"
 
 
+_UNWIND_LINE = r"[ \t]+(unwinding assertion loop \d+)[ \t]*$"
+_as_unwind = format_match(lambda _: "unwind")
+
+
 esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     # Detect ESBMC by its version banner (e.g. "ESBMC version 8.1.0 64-bit x86_64 linux").
     detect=r"^ESBMC version \d+",
@@ -82,6 +87,14 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     message=try_patterns(
         _description_pattern(after_stack_trace=True, line_offset=2),
         _description_pattern(after_stack_trace=False, line_offset=2),
+    ),
+    # ESBMC's counterexample names no property id, and its `** Results:` table
+    # tags unwinding claims `<fn>.assertion.<n>`. The one class read here is the
+    # unwinding claim, from the description ESBMC generates for it, spelled with
+    # CBMC's `unwind` class so one check covers both.
+    claim_kind=try_patterns(
+        _as_unwind(r"Stack trace:\n(?:" + _FRAME_LINE + r")*" + _UNWIND_LINE),
+        _as_unwind(_VIOLATED_PROP_HEADER + r"\n" + _UNWIND_LINE),
     ),
     # ESBMC issues are always errors.
     severity=r"(Violated property)",

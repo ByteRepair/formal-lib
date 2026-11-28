@@ -1,0 +1,129 @@
+[CONFIG] loaded show-stacktrace = true
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing mixed.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.122s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (25 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.000s (removed 14 assignments)
+Generated 7 VCC(s), 5 remaining after simplification (10 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 2 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'assertion x != 3 at file mixed.c line 8 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file mixed.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  x = 3 (00000000 00000000 00000000 00000011)
+
+State 2 file mixed.c line 8 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file mixed.c line 8 column 3 function main
+Stack trace:
+  c:@F@main at file mixed.c line 5 column 1
+  assertion x != 3
+  x != 3
+
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'dereference failure: Incorrect alignment when accessing data object at file mixed.c line 4 column 21 function deref' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'dereference failure: Incorrect alignment when accessing data object at file mixed.c line 4 column 21 function deref' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 0 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'dereference failure: NULL pointer at file mixed.c line 4 column 21 function deref' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+
+[Counterexample]
+
+
+State 1 file mixed.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  x = 2147483647 (01111111 11111111 11111111 11111111)
+
+State 2 file mixed.c line 9 column 3 function main thread 0
+----------------------------------------------------
+  p = 0
+
+State 3 file mixed.c line 4 column 21 function deref thread 0
+----------------------------------------------------
+Violated property:
+  file mixed.c line 4 column 21 function deref
+Stack trace:
+  c:@F@deref at file mixed.c line 10 column 11 function main
+  c:@F@main at file mixed.c line 5 column 1
+  dereference failure: NULL pointer
+  CWE: CWE-476
+
+Slicing time: 0.000s (removed 2 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'array bounds violated: array `a' lower bound at file mixed.c line 11 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+Slicing time: 0.000s (removed 2 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'array bounds violated: array `a' upper bound at file mixed.c line 11 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file mixed.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  x = 4 (00000000 00000000 00000000 00000100)
+
+State 2 file mixed.c line 11 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file mixed.c line 11 column 3 function main
+Stack trace:
+  c:@F@main at file mixed.c line 5 column 1
+  array bounds violated: array `a' upper bound
+  CWE: CWE-121, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787
+  ((signed long int)(x & 7)) < 4
+
+BMC program time: 0.005s
+
+** Results:
+mixed.c, function deref
+  PASSED       [deref.assertion.1]                 line  4  dereference failure: Incorrect alignment when accessing data object
+  FAILED       [deref.null-pointer-dereference.1]  line  4  dereference failure: NULL pointer
+  PASSED       [deref.array-bounds-violated.1]     line  4  dereference failure: array bounds violated
+mixed.c, function main
+  FAILED       [main.assertion.1]                  line  8  assertion x != 3
+  PASSED       [main.array-bounds-violated.1]      line 11  array bounds violated: array `a' lower bound
+  FAILED       [main.array-bounds-violated.2]      line 11  array bounds violated: array `a' upper bound
+
+** 3 of 6 properties failed, 3 passed
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.003s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

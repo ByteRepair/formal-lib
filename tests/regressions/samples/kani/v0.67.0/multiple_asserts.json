@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.assertion.2",
+      "claim_kind": "assertion",
       "counterexample": [
         {
           "trace_index": 0,
@@ -107,6 +109,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.assertion.4",
+      "claim_kind": "assertion",
       "counterexample": [
         {
           "trace_index": 0,

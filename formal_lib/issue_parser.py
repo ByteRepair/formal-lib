@@ -108,6 +108,17 @@ class IssueSpecOutputParser:
                 return m, p
         return None, None
 
+    @classmethod
+    def _search_optional(cls, pattern: str | None, text: str) -> str | None:
+        """Formatted capture of an optional field pattern; ``None`` when the
+        spec has no pattern or it doesn't match."""
+        if pattern is None:
+            return None
+        match, matched = cls._search_field(pattern, text)
+        if match is None:
+            return None
+        return cls._apply_format(matched, match.group(1))
+
     @staticmethod
     def _parse_traces(
         text: str,
@@ -265,6 +276,9 @@ class IssueSpecOutputParser:
             self._parse_error_location(issue_text, el_spec) if el_spec else None
         )
 
+        property_id = self._search_optional(self.regex_spec.property_id, issue_text)
+        claim_kind = self._search_optional(self.regex_spec.claim_kind, issue_text)
+
         # Parse counterexample if spec provides one
         ce_spec = self.regex_spec.counterexample_spec
         if ce_spec:
@@ -288,6 +302,8 @@ class IssueSpecOutputParser:
                 counterexample_hint=counterexample_hint,
                 severity=severity,
                 error_location=error_location,
+                property_id=property_id,
+                claim_kind=claim_kind,
             )
 
         return Issue(
@@ -297,4 +313,6 @@ class IssueSpecOutputParser:
             stack_trace_hint=stack_trace_hint,
             severity=severity,
             error_location=error_location,
+            property_id=property_id,
+            claim_kind=claim_kind,
         )

@@ -24,6 +24,8 @@
         "line_idx": 100,
         "column_idx": 2
       },
+      "property_id": null,
+      "claim_kind": null,
       "counterexample": [
         {
           "trace_index": 0,

@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "check_arith_overflow.assertion.3",
+      "claim_kind": "assertion",
       "counterexample": []
     }
   ],

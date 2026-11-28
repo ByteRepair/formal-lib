@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "std::slice::from_raw_parts_mut::<'_, i32>.safety_check.2",
+      "claim_kind": "safety_check",
       "counterexample": []
     },
     {
@@ -29,6 +31,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.1",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -44,6 +48,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.3",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -59,6 +65,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.4",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -74,6 +82,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.5",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -89,6 +99,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.6",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -104,6 +116,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.7",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -119,6 +133,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.9",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -134,6 +150,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.10",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -149,6 +167,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.11",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     },
     {
@@ -164,6 +184,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.pointer_dereference.12",
+      "claim_kind": "pointer_dereference",
       "counterexample": []
     }
   ],

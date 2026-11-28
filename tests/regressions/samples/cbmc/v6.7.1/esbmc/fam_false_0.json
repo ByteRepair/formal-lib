@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "main.array_bounds.1",
+      "claim_kind": "array_bounds",
       "counterexample": [
         {
           "trace_index": 0,

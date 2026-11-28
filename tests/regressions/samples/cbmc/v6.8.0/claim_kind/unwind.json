@@ -1,0 +1,52 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "unwinding",
+      "message": "unwinding assertion loop 0. The Violated Property is: ",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 2
+        }
+      ],
+      "severity": "error",
+      "error_location": null,
+      "property_id": "main.unwind.0",
+      "claim_kind": "unwind",
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 1,
+          "assignment": "s=0 (00000000 00000000 00000000 00000000)"
+        },
+        {
+          "trace_index": 1,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "i=0 (00000000 00000000 00000000 00000000)"
+        },
+        {
+          "trace_index": 2,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 3,
+          "assignment": "s=0 (00000000 00000000 00000000 00000000)"
+        },
+        {
+          "trace_index": 3,
+          "path": "loop.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "i=1 (00000000 00000000 00000000 00000001)"
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

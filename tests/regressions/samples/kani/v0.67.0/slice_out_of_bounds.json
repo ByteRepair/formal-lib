@@ -14,6 +14,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "kani::rustc_intrinsics::offset::<i32, *const i32, isize>.safety_check.2",
+      "claim_kind": "safety_check",
       "counterexample": [
         {
           "trace_index": 0,
@@ -1829,6 +1831,8 @@
       ],
       "severity": "error",
       "error_location": null,
+      "property_id": "check_out_of_bounds.pointer_dereference.5",
+      "claim_kind": "pointer_dereference",
       "counterexample": [
         {
           "trace_index": 0,
