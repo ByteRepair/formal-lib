@@ -6,6 +6,7 @@ import sys
 from subprocess import PIPE, STDOUT, run
 from time import perf_counter
 
+from formal_lib.__about__ import __version__
 from formal_lib.issue import VerifierIssue
 from formal_lib.issue_parser import IssueSpecOutputParser
 from formal_lib.verifier_output import VerifierOutput
@@ -51,6 +52,10 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "-V", "--version", action="version", version=f"formal-lib {__version__}"
+    )
+
+    parser.add_argument(
         "-b",
         "--backend",
         choices=list(SPECS),
@@ -90,7 +95,9 @@ def main() -> None:
         duration = 0.0
 
     try:
-        spec = resolve_spec(args.backend, output) if args.backend else detect_spec(output)
+        spec = (
+            resolve_spec(args.backend, output) if args.backend else detect_spec(output)
+        )
     except ValueError as e:
         parser.error(str(e))
 
