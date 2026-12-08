@@ -95,9 +95,7 @@ def main() -> None:
         duration = 0.0
 
     try:
-        spec = (
-            resolve_spec(args.backend, output) if args.backend else detect_spec(output)
-        )
+        spec = resolve_spec(args.backend, output) if args.backend else detect_spec(output)
     except ValueError as e:
         parser.error(str(e))
 
