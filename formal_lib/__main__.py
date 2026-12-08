@@ -6,6 +6,7 @@ import sys
 from subprocess import PIPE, STDOUT, run
 from time import perf_counter
 
+from formal_lib.__about__ import __version__
 from formal_lib.issue import VerifierIssue
 from formal_lib.issue_parser import IssueSpecOutputParser
 from formal_lib.verifier_output import VerifierOutput
@@ -48,6 +49,10 @@ def main() -> None:
         "Provides a frontend that parses verifier output into structured "
         "different formats. Reads from stdin, or runs a command directly when "
         "given after '--'.",
+    )
+
+    parser.add_argument(
+        "-V", "--version", action="version", version=f"formal-lib {__version__}"
     )
 
     parser.add_argument(
