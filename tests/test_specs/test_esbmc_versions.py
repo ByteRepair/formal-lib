@@ -45,3 +45,14 @@ Stack trace:
     issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
     assert [frame.name for frame in issue.stack_trace] == [None]
 
+
+
+def test_deep_stack_trace_parses() -> None:
+    """Frame skipping must stay linear: an ambiguous frame pattern backtracks
+    2^frames on every issue whose description has one line."""
+    frames = "".join(
+        f"  f{i} at file t.c line {i + 1} column 1 function f{i + 1}\n" for i in range(60)
+    )
+    log = f"[Counterexample]\n\nViolated property:\n  file t.c line 1 column 1\nStack trace:\n{frames}  assertion x\n"
+    issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
+    assert (issue.error_type, len(issue.stack_trace)) == ("assertion x", 60)

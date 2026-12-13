@@ -17,7 +17,7 @@ from formal_lib.version import Version, VersionRange
 # A located stack frame: "  <label> at file ...", label possibly with spaces
 # ("operator long"). A frame ESBMC prints without a location is a bare label,
 # indistinguishable from a description line, so it is read as one.
-_FRAME_LINE = r"[ \t]+[^\n]* at file [^\n]*\n"
+_FRAME_LINE = r"[ \t]++[^\n]* at file [^\n]*\n"
 
 # Negative lookahead used at the start of a description-line capture.
 # Without it, the engine can backtrack the greedy frame-skip and capture
