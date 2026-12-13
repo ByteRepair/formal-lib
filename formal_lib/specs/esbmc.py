@@ -14,14 +14,9 @@ from formal_lib.specs.base import (
 )
 from formal_lib.version import Version, VersionRange
 
-# A single ESBMC stack-trace frame line: "  <label> at file <path> line <N> ...".
-# The label is the function's symbol id up to 8.6 ("c:@F@main") and its name
-# from 8.7 ("main"); either may contain spaces ("operator long"). The
-# discriminator is the literal " at file ": no description line has it
-# (description lines are categories like "Same object violation" or
-# "dereference failure: array bounds violated"). ESBMC prints a frame without
-# a location as a bare "  <label>", which no pattern can tell apart from a
-# description line, so such a frame is read as one.
+# A located stack frame: "  <label> at file ...", label possibly with spaces
+# ("operator long"). A frame ESBMC prints without a location is a bare label,
+# indistinguishable from a description line, so it is read as one.
 _FRAME_LINE = r"[ \t]+[^\n]* at file [^\n]*\n"
 
 # Negative lookahead used at the start of a description-line capture.
@@ -72,7 +67,7 @@ _as_unwind = format_match(lambda _: "unwind")
 
 esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     # Detect ESBMC by its version banner (e.g. "ESBMC version 8.1.0 64-bit x86_64 linux").
-    detect=r"^ESBMC version (\d+(?:\.\d+)*)",
+    detect=r"^ESBMC version (?P<version>\d+(?:\.\d+)*)",
     versions=[VersionRange(Version.parse("8.7"))],
     success=r"^VERIFICATION SUCCESSFUL$",
     # Each [Counterexample] section is an issue block.
@@ -149,13 +144,9 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     ),
 )
 
-# Up to 8.6 a frame's label is the function's clang USR. The name is the
-# identifier after the last "@F@", ending at the "#" signature or the label's
-# end: "c:@F@main", "c:@F@main#", "c:@N@ns@S@Box@F@get#1" name main, main and
-# get, as 8.7 prints them. A USR whose name is not a plain identifier
-# (operators, destructors, template specialisations "twice<#I>") or whose
-# signature names a type ("@", which also nests a lambda's USR in its
-# enclosing function's) yields None.
+# Up to 8.6 a frame's label is a clang USR; its name is the identifier after the
+# last "@F@" ("c:@N@ns@S@Box@F@get#1" -> get). Operators, templates and
+# signatures naming a type ("@", also how a lambda nests in its function) give None.
 esbmc_pre_8_7_spec: IssueRegexSpec = replace(
     esbmc_spec,
     versions=[VersionRange(upper=Version.parse("8.6"))],

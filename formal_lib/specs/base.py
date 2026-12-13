@@ -241,8 +241,8 @@ class IssueRegexSpec:
     detect: str = ""
     """Regex pattern to detect if output was produced by this verifier.
     Matched against the full output with MULTILINE. Empty means no auto-detection.
-    A capture group, when present, is the verifier's version: the spec is then
-    detected only when its ``versions`` support that version."""
+    A ``(?P<version>...)`` group captures the verifier's version; among a
+    backend's specs, the one whose ``versions`` support it is picked."""
     versions: list[Version | VersionRange] = field(default_factory=lambda: [VersionRange()])
     """Verifier versions this spec's patterns are written for: exact ``Version``
     entries and/or inclusive ``VersionRange`` entries (a ``None`` bound means

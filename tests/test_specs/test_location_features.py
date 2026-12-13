@@ -212,9 +212,8 @@ def test_function_name_returns_none_on_empty_stack_trace() -> None:
 
 
 def test_function_name_falls_back_when_no_frame_matches_error_location_path() -> None:
-    """When error_location names a path no stack frame matches, the walk
-    falls through to ``stack_trace[-1].name``. Regression guard against a
-    future path-comparison tightening silently dropping the answer."""
+    """An error_location without a function name leaves function_name to
+    ``stack_trace[-1].name``, whatever the frame paths."""
     issue = Issue(
         error_type="assertion",
         message="x > 0",

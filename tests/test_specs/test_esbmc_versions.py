@@ -42,3 +42,10 @@ Stack trace:
 """
     issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
     assert [frame.name for frame in issue.stack_trace] == [None]
+
+
+def test_unsupported_banner_version_falls_back_to_newest_spec() -> None:
+    """A version between the specs' ranges (no 8.6.x was released) is still ESBMC."""
+    output = "VERIFICATION SUCCESSFUL\nESBMC version 8.6.1 64-bit x86_64 linux\n"
+    assert detect_spec(output) is esbmc_spec
+    assert resolve_spec("esbmc", output) is esbmc_spec
