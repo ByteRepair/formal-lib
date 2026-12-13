@@ -11,6 +11,7 @@ from formal_lib.specs import (
     resolve_spec,
     cbmc_spec,
     clang_spec,
+    esbmc_pre_8_7_spec,
     esbmc_spec,
     pytest_spec,
 )
@@ -30,6 +31,7 @@ __all__ = [
     "resolve_spec",
     "cbmc_spec",
     "clang_spec",
+    "esbmc_pre_8_7_spec",
     "esbmc_spec",
     "pytest_spec",
 ]

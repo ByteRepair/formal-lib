@@ -1,0 +1,44 @@
+# Author: Yiannis Charalambous
+
+"""ESBMC spec selection by version, and the frame-label fallback no real log
+shows. Parsing of real logs per version is in the regression samples."""
+
+import pytest
+
+from formal_lib import IssueSpecOutputParser
+from formal_lib.specs import detect_spec, resolve_spec
+from formal_lib.specs.esbmc import esbmc_pre_8_7_spec, esbmc_spec
+
+
+@pytest.mark.parametrize(
+    "banner, expected",
+    [
+        ("ESBMC version 8.6.0 64-bit x86_64 linux", esbmc_pre_8_7_spec),
+        ("ESBMC version 8.7.0 64-bit x86_64 linux", esbmc_spec),
+        ("ESBMC version 10.0.0 64-bit x86_64 linux", esbmc_spec),
+    ],
+)
+def test_banner_version_selects_spec(banner: str, expected: object) -> None:
+    output = f"VERIFICATION SUCCESSFUL\n{banner}\n"
+    assert resolve_spec("esbmc", output) is expected
+    assert detect_spec(output) is expected
+
+
+def test_no_banner_falls_back_to_newest_spec() -> None:
+    """ESBMC prints its banner only when it loads a config file."""
+    assert resolve_spec("esbmc", "VERIFICATION SUCCESSFUL\n") is esbmc_spec
+
+
+def test_symbol_id_label_has_no_name() -> None:
+    """From 8.7 ESBMC prints a frame's symbol id when it has no symbol for it;
+    an id is not a name."""
+    log = """[Counterexample]
+
+Violated property:
+  file t.c line 2 column 3 function f
+Stack trace:
+  c:@F@f at file t.c line 1 column 1
+  assertion
+"""
+    issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
+    assert [frame.name for frame in issue.stack_trace] == [None]

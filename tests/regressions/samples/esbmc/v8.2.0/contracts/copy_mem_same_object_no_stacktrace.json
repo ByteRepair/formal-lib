@@ -9,7 +9,8 @@
       "error_location": {
         "path": "corepdk/modules/spdm/src/app/libspdm/os_stub/memlib/copy_mem.c",
         "line_idx": 24,
-        "column_idx": 4
+        "column_idx": 4,
+        "function_name": "libspdm_copy_mem"
       },
       "property_id": null,
       "claim_kind": null,

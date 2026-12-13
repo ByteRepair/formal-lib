@@ -228,10 +228,16 @@ class IssueSpecOutputParser:
             if col_match:
                 column_idx = int(col_match.group(1)) - 1
 
+        function_match = (
+            re.search(spec.function_name, scope, re.MULTILINE)
+            if spec.function_name
+            else None
+        )
         return ErrorLocation(
             path=Path(path_match.group(1)),
             line_idx=int(line_match.group(1)) - 1,
             column_idx=column_idx,
+            function_name=function_match.group(1) if function_match else None,
         )
 
     def _parse_issue(self, issue_text: str) -> Issue:

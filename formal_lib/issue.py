@@ -22,8 +22,8 @@ class ErrorLocation(BaseModel):
     ``line_number`` resolution.
 
     Distinct from ``ProgramTrace`` because the violation site is a
-    location, not a call frame: it has no caller relationship, no symbol
-    resolution, and exists once per issue, not once per visited frame.
+    location, not a call frame: it has no caller relationship and exists
+    once per issue, not once per visited frame.
     """
 
     path: Path = Field()
@@ -32,6 +32,8 @@ class ErrorLocation(BaseModel):
     """The 0-based line index of the violation."""
     column_idx: int | None = Field(default=None)
     """Optional 0-based column index, when the verifier prints one."""
+    function_name: str | None = Field(default=None)
+    """The function the header names as the violation site, when it names one."""
 
 
 class Issue(BaseModel):
@@ -116,22 +118,13 @@ class Issue(BaseModel):
 
     @property
     def function_name(self) -> str | None:
-        """Function name at the violation site.
-
-        When ``error_location`` is set, prefer a stack frame whose path
-        matches and whose ``name`` is non-None — this skips wrapper /
-        instrumentation frames at the top of the trace (e.g. ESBMC's
-        ``__ESBMC_contracts_original_*`` under --enforce-contracts, whose
-        name doesn't resolve via the spec's name regex). Otherwise the
-        innermost frame's name is the right answer.
-        """
-        if self.error_location is not None:
-            for frame in reversed(self.stack_trace):
-                if (
-                    frame.path == self.error_location.path
-                    and frame.name is not None
-                ):
-                    return frame.name
+        """Function name at the violation site: the one the error-location
+        header names, else the innermost frame's name. The innermost frame
+        can be instrumentation (ESBMC's ``__ESBMC_contracts_original_*``
+        under --enforce-contract) or have no parsable name; a caller's name
+        is never substituted for it."""
+        if self.error_location is not None and self.error_location.function_name:
+            return self.error_location.function_name
         if self.stack_trace:
             return self.stack_trace[-1].name
         return None

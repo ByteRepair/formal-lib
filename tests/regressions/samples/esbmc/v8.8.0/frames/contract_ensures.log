@@ -1,0 +1,45 @@
+[CONFIG] loaded show-stacktrace = true
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing contract.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.124s
+Enforced contract for function div2
+Enforcing contracts for 1 function(s)
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (22 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 16 assignments)
+Generated 2 VCC(s), 1 remaining after simplification (6 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file contract.c line 1 column 1 thread 0
+----------------------------------------------------
+Violated property:
+  file contract.c line 1 column 1
+Stack trace:
+  div2 at file contract.c line 7 column 21 function main
+  main at file contract.c line 7 column 1
+  contract ensures
+  return_value >= 0
+
+
+** Results:
+contract.c
+  FAILED       [global.assertion.1]       line 1  contract ensures
+contract.c, function div2
+  PASSED       [div2.division-by-zero.1]  line 5  division by zero
+
+** 1 of 2 properties failed, 1 passed
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

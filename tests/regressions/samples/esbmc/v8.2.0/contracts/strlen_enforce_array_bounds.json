@@ -22,7 +22,8 @@
       "error_location": {
         "path": "/tmp/strlen-diag/string.c",
         "line_idx": 100,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "strlen"
       },
       "property_id": null,
       "claim_kind": null,

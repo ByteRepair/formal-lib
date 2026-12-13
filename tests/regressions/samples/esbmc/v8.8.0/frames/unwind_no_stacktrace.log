@@ -1,0 +1,44 @@
+[CONFIG] loaded show-stacktrace = false
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing loop.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.129s
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Unwinding loop 3 iteration 1   file loop.c line 3 column 3 function main
+Unwinding loop 3 iteration 2   file loop.c line 3 column 3 function main
+Not unwinding loop 3 iteration 3   file loop.c line 3 column 3 function main
+Symex completed in: 0.000s (27 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 20 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (7 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file loop.c line 2 column 3 function main thread 0
+----------------------------------------------------
+  n = 2147483647 (01111111 11111111 11111111 11111111)
+
+State 2 file loop.c line 3 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file loop.c line 3 column 3 function main
+  unwinding assertion loop 3
+
+
+** Results:
+loop.c, function main
+  FAILED       [main.assertion.1]  line 3  unwinding assertion loop 3
+
+** 1 of 1 properties failed
+
+VERIFICATION FAILED
+ESBMC version 8.8.0 64-bit x86_64 linux

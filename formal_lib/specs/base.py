@@ -186,6 +186,9 @@ class ErrorLocationRegexSpec:
     column_index: str = ""
     """Optional regex with one capture group for the 1-based column.
     Empty string means no column extracted."""
+    function_name: str = ""
+    """Optional regex with one capture group for the function the header
+    names. Empty string means none extracted."""
 
 
 @dataclass
@@ -237,7 +240,9 @@ class IssueRegexSpec:
     """Regex pattern to extract the severity level (e.g., 'error', 'warning', 'info')."""
     detect: str = ""
     """Regex pattern to detect if output was produced by this verifier.
-    Matched against the full output with MULTILINE. Empty means no auto-detection."""
+    Matched against the full output with MULTILINE. Empty means no auto-detection.
+    A capture group, when present, is the verifier's version: the spec is then
+    detected only when its ``versions`` support that version."""
     versions: list[Version | VersionRange] = field(default_factory=lambda: [VersionRange()])
     """Verifier versions this spec's patterns are written for: exact ``Version``
     entries and/or inclusive ``VersionRange`` entries (a ``None`` bound means

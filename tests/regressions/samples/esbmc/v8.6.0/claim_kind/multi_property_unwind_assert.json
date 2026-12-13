@@ -16,7 +16,8 @@
       "error_location": {
         "path": "loop_assert.c",
         "line_idx": 4,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "main"
       },
       "property_id": null,
       "claim_kind": null,
@@ -52,7 +53,8 @@
       "error_location": {
         "path": "loop_assert.c",
         "line_idx": 6,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "main"
       },
       "property_id": null,
       "claim_kind": "unwind",

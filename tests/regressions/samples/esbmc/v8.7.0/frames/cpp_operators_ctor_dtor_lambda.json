@@ -1,0 +1,344 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "X",
+      "message": "",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 3,
+        "column_idx": 20,
+        "function_name": "X"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 9 (00000000 00000000 00000000 00001001)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "X",
+          "line_idx": 3,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion v != 8",
+      "message": "this->v != 8",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "~X",
+          "line_idx": 15
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 4,
+        "column_idx": 9,
+        "function_name": "~X"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 8 (00000000 00000000 00000000 00001000)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "~X",
+          "line_idx": 4,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion v != 7",
+      "message": "this->v != 7",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator<",
+          "line_idx": 16
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 5,
+        "column_idx": 37,
+        "function_name": "operator<"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 7 (00000000 00000000 00000000 00000111)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator<",
+          "line_idx": 5,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion a != 6",
+      "message": "a::0 != 6",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator()",
+          "line_idx": 17
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 6,
+        "column_idx": 32,
+        "function_name": "operator()"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 6 (00000000 00000000 00000000 00000110)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator()",
+          "line_idx": 6,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion v != 5",
+      "message": "this->v != 5",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator long",
+          "line_idx": 18
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 7,
+        "column_idx": 26,
+        "function_name": "operator long"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 5 (00000000 00000000 00000000 00000101)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator long",
+          "line_idx": 7,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion a != 4",
+      "message": "a::0 != 4",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator<<",
+          "line_idx": 19
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 8,
+        "column_idx": 25,
+        "function_name": "operator<<"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 4 (00000000 00000000 00000000 00000100)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator<<",
+          "line_idx": 8,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion t != 3",
+      "message": "this->t != 3",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "get",
+          "line_idx": 20
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 10,
+        "column_idx": 48,
+        "function_name": "get"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 3 (00000000 00000000 00000000 00000011)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "get",
+          "line_idx": 10,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "assertion q != 2",
+      "message": "q::0 != 2",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 11
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator()",
+          "line_idx": 21
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "ops.cpp",
+        "line_idx": 21,
+        "column_idx": 37,
+        "function_name": "operator()"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "ops.cpp",
+          "name": "main",
+          "line_idx": 12,
+          "assignment": "x = 2 (00000000 00000000 00000000 00000010)"
+        },
+        {
+          "trace_index": 1,
+          "path": "ops.cpp",
+          "name": "operator()",
+          "line_idx": 21,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}
