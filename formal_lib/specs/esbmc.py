@@ -1,5 +1,7 @@
 # Author: Yiannis Charalambous
 
+from dataclasses import replace
+
 from formal_lib.specs.base import (
     CounterexampleRegexSpec,
     ErrorLocationRegexSpec,
@@ -10,16 +12,12 @@ from formal_lib.specs.base import (
     missing_hint,
     try_patterns,
 )
+from formal_lib.version import Version, VersionRange
 
-# A single ESBMC stack-trace frame line. Matches both shapes:
-#   "  c:@F@<sym> at file <path> line <N> column <N> [function <fn>]"
-#   "  __ESBMC_contracts_original_<sym> at file <path> ..."
-# The discriminator is the literal " at file " — every frame has it, no
-# description line does (description lines are categories like "Same object
-# violation" or "dereference failure: array bounds violated"). Skipping on
-# this token cleanly separates frames from descriptions regardless of the
-# symbol prefix ESBMC uses.
-_FRAME_LINE = r"[ \t]+\S+ at file [^\n]*\n"
+# A located stack frame: "  <label> at file ...", label possibly with spaces
+# ("operator long"). A frame ESBMC prints without a location is a bare label,
+# indistinguishable from a description line, so it is read as one.
+_FRAME_LINE = r"[ \t]++[^\n]* at file [^\n]*\n"
 
 # Negative lookahead used at the start of a description-line capture.
 # Without it, the engine can backtrack the greedy frame-skip and capture
@@ -69,7 +67,8 @@ _as_unwind = format_match(lambda _: "unwind")
 
 esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     # Detect ESBMC by its version banner (e.g. "ESBMC version 8.1.0 64-bit x86_64 linux").
-    detect=r"^ESBMC version \d+",
+    detect=r"^ESBMC version (?P<version>\d+(?:\.\d+)*)",
+    versions=[VersionRange(Version.parse("8.7"))],
     success=r"^VERIFICATION SUCCESSFUL$",
     # Each [Counterexample] section is an issue block.
     # Matches from [Counterexample] to the next one or end of string.
@@ -111,8 +110,10 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
         ),
         trace_index=r"^",
         path=r"file\s+(\S+)",
-        # Extract callee symbol from c:@<letter>@ prefix (e.g. c:@F@main).
-        name=r"c:@\w@(\S+)",
+        # The frame label is the function's name ("main", "operator long").
+        # ESBMC prints the symbol id instead when it has no symbol for the
+        # frame; an id ("c:@F@main") is not a name, so it yields None.
+        name=r"^[ \t]++(?!c:)(.+?) at file ",
         line_index=r"line\s+(\d+)",
     ),
     # The "Violated property:" header carries the canonical violation site.
@@ -124,6 +125,9 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
         path=r"file\s+(\S+)",
         line_index=r"line\s+(\d+)",
         column_index=r"column\s+(\d+)",
+        # The location ends in "function <name>" when it is inside a function;
+        # the name is printed the same way by every version.
+        function_name=r"\bline\s+\d+(?:\s+column\s+\d+)?\s+function\s+(.+?)[ \t]*$",
     ),
     counterexample_spec=CounterexampleRegexSpec(
         # Counterexample block: from [Counterexample] to Violated property.
@@ -132,9 +136,22 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
         trace_entry=r"State\s+\d+\s+file\s+\S+\s+line\s+\d+[^\n]*thread\s+\d+\n[-]+\n.*?(?=\nState\s|\nViolated|\n\n|\Z)",
         trace_index=r"State\s+(\d+)",
         path=r"file\s+(\S+)",
-        name=r"function\s+(\S+)",
+        # Names may contain spaces ("operator long").
+        name=r"function\s+(.+?)\s+thread\s+\d+",
         line_index=r"line\s+(\d+)",
         # Require at least one char so states with no assignment return None.
         assignment=r"\n[-]+\n(.+)",
+    ),
+)
+
+# Up to 8.6 a frame's label is a clang USR; its name is the identifier after the
+# last "@F@" ("c:@N@ns@S@Box@F@get#1" -> get). Operators, templates and
+# signatures naming a type ("@", also how a lambda nests in its function) give None.
+esbmc_pre_8_7_spec: IssueRegexSpec = replace(
+    esbmc_spec,
+    versions=[VersionRange(upper=Version.parse("8.6"))],
+    stack_trace_spec=replace(
+        esbmc_spec.stack_trace_spec,
+        name=r"^[ \t]+c:\S*@F@(\w+)(?:#[^\s@]*)? at file ",
     ),
 )

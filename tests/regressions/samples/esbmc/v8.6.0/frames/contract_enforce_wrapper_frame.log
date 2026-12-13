@@ -1,0 +1,58 @@
+[CONFIG] loaded show-stacktrace = true
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing fresh.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.115s
+WARNING: Could not find definition for temporary variable: c:@F@my_len::$tmp::return_value$___ESBMC_is_fresh$1
+Enforced contract for function my_len
+Enforcing contracts for 1 function(s)
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Unwinding loop 1 iteration 1   file fresh.c line 6 column 3 function my_len
+Unwinding loop 1 iteration 2   file fresh.c line 6 column 3 function my_len
+Unwinding loop 1 iteration 3   file fresh.c line 6 column 3 function my_len
+Unwinding loop 1 iteration 4   file fresh.c line 6 column 3 function my_len
+Unwinding loop 1 iteration 5   file fresh.c line 6 column 3 function my_len
+Not unwinding loop 1 iteration 6   file fresh.c line 6 column 3 function my_len
+Symex completed in: 0.001s (63 assignments)
+Caching time: 0.000s (removed 1 assertions)
+Slicing time: 0.001s (removed 27 assignments)
+Generated 33 VCC(s), 19 remaining after simplification (35 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.003s
+Building error trace
+
+[Counterexample]
+
+
+State 17 file fresh.c line 6 column 3 function my_len thread 0
+----------------------------------------------------
+Violated property:
+  file fresh.c line 6 column 3 function my_len
+Stack trace:
+  __ESBMC_contracts_original_my_len at file fresh.c line 2 column 1
+  c:@F@my_len at file fresh.c line 2 column 1
+  dereference failure: array bounds violated: heap object
+  CWE: CWE-122, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787
+
+
+** Results:
+fresh.c
+  PASSED       [global.free-non-zero-offset.1]              line 2  Operand of free must have zero pointer offset
+  NOT CHECKED  [global.invalidated-dynamic-object.1]        line 2  dereference failure: invalidated dynamic object
+  NOT CHECKED  [global.invalidated-dynamic-object-freed.1]  line 2  dereference failure: invalidated dynamic object freed
+fresh.c, function my_len
+  PASSED       [my_len.assertion.1]                         line 6  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [my_len.null-pointer-dereference.1]          line 6  dereference failure: NULL pointer
+  FAILED       [my_len.heap-array-bounds-violated.1]        line 6  dereference failure: array bounds violated: heap object
+  NOT CHECKED  [my_len.invalidated-dynamic-object.1]        line 6  dereference failure: invalidated dynamic object
+
+** 1 of 7 properties failed, 2 passed, 4 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

@@ -198,9 +198,9 @@ class IssueSpecOutputParser:
 
         return traces
 
-    @staticmethod
+    @classmethod
     def _parse_error_location(
-        text: str, spec: ErrorLocationRegexSpec
+        cls, text: str, spec: ErrorLocationRegexSpec
     ) -> ErrorLocation | None:
         """Apply an ErrorLocationRegexSpec; return None when no match.
 
@@ -232,6 +232,7 @@ class IssueSpecOutputParser:
             path=Path(path_match.group(1)),
             line_idx=int(line_match.group(1)) - 1,
             column_idx=column_idx,
+            function_name=cls._search_optional(spec.function_name or None, scope),
         )
 
     def _parse_issue(self, issue_text: str) -> Issue:

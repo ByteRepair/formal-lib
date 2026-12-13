@@ -8,7 +8,7 @@
         {
           "trace_index": 0,
           "path": "main.cpp",
-          "name": "main#",
+          "name": "main",
           "line_idx": 4
         }
       ],
@@ -16,7 +16,8 @@
       "error_location": {
         "path": "main.cpp",
         "line_idx": 21,
-        "column_idx": 4
+        "column_idx": 4,
+        "function_name": "main"
       },
       "property_id": null,
       "claim_kind": null,

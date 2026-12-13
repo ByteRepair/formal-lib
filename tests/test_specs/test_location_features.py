@@ -19,7 +19,7 @@ from formal_lib.specs.base import (
     StackTraceRegexSpec,
     deepest_first,
 )
-from formal_lib.specs.esbmc import esbmc_spec
+from formal_lib.specs.esbmc import esbmc_pre_8_7_spec
 
 
 # A pared-down esbmc-shaped log with TWO stack frames at different lines.
@@ -118,8 +118,8 @@ Stack trace:
 
 @pytest.fixture
 def contract_issue() -> VerifierIssue:
-    """Parsed Issue from _CONTRACT_FAILURE_LOG via the real esbmc_spec."""
-    return IssueSpecOutputParser(esbmc_spec).parse_output(_CONTRACT_FAILURE_LOG).issues[0]  # type: ignore[return-value]
+    """Parsed Issue from _CONTRACT_FAILURE_LOG via the real ESBMC 8.2 spec."""
+    return IssueSpecOutputParser(esbmc_pre_8_7_spec).parse_output(_CONTRACT_FAILURE_LOG).issues[0]  # type: ignore[return-value]
 
 
 @pytest.fixture
@@ -166,7 +166,7 @@ Stack trace:
   c:@F@f at file demo.c line 50 column 1
   assertion failed
 """
-    parser = IssueSpecOutputParser(esbmc_spec)
+    parser = IssueSpecOutputParser(esbmc_pre_8_7_spec)
     result = parser.parse_output(log_without_violated_property)
 
     assert len(result.issues) == 1
@@ -176,16 +176,14 @@ Stack trace:
     assert issue.line_number == 50
 
 
-def test_function_name_skips_wrapper_frame_under_contracts(
+def test_function_name_reads_error_location_under_contracts(
     contract_issue: VerifierIssue,
 ) -> None:
     """Contract-instrumentation: stack_trace[-1] is the
-    ``__ESBMC_contracts_original_*`` wrapper whose ``name`` regex doesn't
-    resolve. function_name walks past it via the error_location path
-    match instead of blindly returning the innermost name."""
-    # Sanity-check the broken-looking shape we're correcting around.
-    assert contract_issue.stack_trace[-1].name is None
-
+    ``__ESBMC_contracts_original_*`` wrapper; function_name is the function
+    the ``Violated property:`` header names, not the wrapper frame's."""
+    assert contract_issue.error_location is not None
+    assert contract_issue.error_location.function_name == "strlen"
     assert contract_issue.function_name == "strlen"
     # Agrees with file_path / line_number — internal consistency.
     assert str(contract_issue.file_path) == "string.c"
@@ -213,10 +211,9 @@ def test_function_name_returns_none_on_empty_stack_trace() -> None:
     assert issue.function_name is None
 
 
-def test_function_name_falls_back_when_no_frame_matches_error_location_path() -> None:
-    """When error_location names a path no stack frame matches, the walk
-    falls through to ``stack_trace[-1].name``. Regression guard against a
-    future path-comparison tightening silently dropping the answer."""
+def test_function_name_falls_back_to_innermost_frame_without_location_function() -> None:
+    """An error_location without a function name leaves function_name to
+    ``stack_trace[-1].name``, whatever the frame paths."""
     issue = Issue(
         error_type="assertion",
         message="x > 0",
@@ -235,3 +232,19 @@ def test_function_name_falls_back_when_no_frame_matches_error_location_path() ->
         ),
     )
     assert issue.function_name == "caller"
+
+
+def test_function_name_does_not_substitute_a_caller() -> None:
+    """An innermost frame without a name leaves function_name unset rather
+    than naming a caller in the same file."""
+    issue = Issue(
+        error_type="assertion",
+        message="x > 0",
+        stack_trace=[
+            ProgramTrace(trace_index=0, path=Path("t.cpp"), name="main", line_idx=1),
+            ProgramTrace(trace_index=1, path=Path("t.cpp"), name=None, line_idx=5),
+        ],
+        severity="error",
+        error_location=ErrorLocation(path=Path("t.cpp"), line_idx=9),
+    )
+    assert issue.function_name is None

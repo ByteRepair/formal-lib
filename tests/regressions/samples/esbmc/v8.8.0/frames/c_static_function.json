@@ -1,0 +1,42 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "dereference failure: NULL pointer",
+      "message": "CWE: CWE-476",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "stat.c",
+          "name": "main",
+          "line_idx": 1
+        },
+        {
+          "trace_index": 1,
+          "path": "stat.c",
+          "name": "helper",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "stat.c",
+        "line_idx": 0,
+        "column_idx": 28,
+        "function_name": "helper"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "stat.c",
+          "name": "helper",
+          "line_idx": 0,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

@@ -1,0 +1,160 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "x not 3",
+      "message": "x != 3",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "mixed.c",
+        "line_idx": 4,
+        "column_idx": 2,
+        "function_name": "main"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "x = 3 (00000000 00000000 00000000 00000011)"
+        },
+        {
+          "trace_index": 1,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 4,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "dereference failure: NULL pointer",
+      "message": "CWE: CWE-476",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 1
+        },
+        {
+          "trace_index": 1,
+          "path": "mixed.c",
+          "name": "deref",
+          "line_idx": 6
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "mixed.c",
+        "line_idx": 0,
+        "column_idx": 20,
+        "function_name": "deref"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "x = 7 (00000000 00000000 00000000 00000111)"
+        },
+        {
+          "trace_index": 1,
+          "path": "mixed.c",
+          "name": "deref",
+          "line_idx": 0,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "array bounds violated: array `a' lower bound",
+      "message": "CWE: CWE-121, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "mixed.c",
+        "line_idx": 7,
+        "column_idx": 2,
+        "function_name": "main"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "x = -2147483648 (10000000 00000000 00000000 00000000)"
+        },
+        {
+          "trace_index": 1,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 7,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "array bounds violated: array `a' upper bound",
+      "message": "CWE: CWE-121, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "mixed.c",
+        "line_idx": 7,
+        "column_idx": 2,
+        "function_name": "main"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "x = 2147483646 (01111111 11111111 11111111 11111110)"
+        },
+        {
+          "trace_index": 1,
+          "path": "mixed.c",
+          "name": "main",
+          "line_idx": 7,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

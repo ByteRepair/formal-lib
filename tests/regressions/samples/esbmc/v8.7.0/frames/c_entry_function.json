@@ -1,0 +1,36 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "x not 3",
+      "message": "x != 3",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "h.c",
+          "name": "h",
+          "line_idx": 0
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "h.c",
+        "line_idx": 1,
+        "column_idx": 2,
+        "function_name": "h"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "h.c",
+          "name": "h",
+          "line_idx": 1,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}

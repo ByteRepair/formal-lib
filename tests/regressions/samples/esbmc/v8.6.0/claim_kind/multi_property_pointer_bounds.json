@@ -16,7 +16,8 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 7,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "main"
       },
       "property_id": null,
       "claim_kind": null,
@@ -58,7 +59,8 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 3,
-        "column_idx": 20
+        "column_idx": 20,
+        "function_name": "deref"
       },
       "property_id": null,
       "claim_kind": null,
@@ -101,7 +103,8 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 10,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "main"
       },
       "property_id": null,
       "claim_kind": null,

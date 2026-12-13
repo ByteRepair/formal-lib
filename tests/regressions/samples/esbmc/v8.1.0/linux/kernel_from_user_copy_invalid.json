@@ -22,7 +22,8 @@
       "error_location": {
         "path": "/home/runner/work/esbmc/esbmc/src/c2goto/library/kernel.c",
         "line_idx": 110,
-        "column_idx": 2
+        "column_idx": 2,
+        "function_name": "copy_from_user"
       },
       "property_id": null,
       "claim_kind": null,

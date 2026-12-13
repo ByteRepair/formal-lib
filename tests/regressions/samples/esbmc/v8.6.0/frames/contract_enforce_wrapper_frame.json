@@ -1,0 +1,42 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "dereference failure: array bounds violated: heap object",
+      "message": "CWE: CWE-122, CWE-125, CWE-129, CWE-131, CWE-193, CWE-787",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "fresh.c",
+          "name": "my_len",
+          "line_idx": 1
+        },
+        {
+          "trace_index": 1,
+          "path": "fresh.c",
+          "name": null,
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "fresh.c",
+        "line_idx": 5,
+        "column_idx": 2,
+        "function_name": "my_len"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "fresh.c",
+          "name": "my_len",
+          "line_idx": 5,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}
