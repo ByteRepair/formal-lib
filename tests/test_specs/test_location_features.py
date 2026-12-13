@@ -211,7 +211,7 @@ def test_function_name_returns_none_on_empty_stack_trace() -> None:
     assert issue.function_name is None
 
 
-def test_function_name_falls_back_when_no_frame_matches_error_location_path() -> None:
+def test_function_name_falls_back_to_innermost_frame_without_location_function() -> None:
     """An error_location without a function name leaves function_name to
     ``stack_trace[-1].name``, whatever the frame paths."""
     issue = Issue(

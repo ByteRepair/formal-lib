@@ -16,6 +16,8 @@ from formal_lib.specs.esbmc import esbmc_pre_8_7_spec, esbmc_spec
         ("ESBMC version 8.6.0 64-bit x86_64 linux", esbmc_pre_8_7_spec),
         ("ESBMC version 8.7.0 64-bit x86_64 linux", esbmc_spec),
         ("ESBMC version 10.0.0 64-bit x86_64 linux", esbmc_spec),
+        # Between the ranges (no 8.6.x was released): still ESBMC, newest spec.
+        ("ESBMC version 8.6.1 64-bit x86_64 linux", esbmc_spec),
     ],
 )
 def test_banner_version_selects_spec(banner: str, expected: object) -> None:
@@ -43,9 +45,3 @@ Stack trace:
     issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
     assert [frame.name for frame in issue.stack_trace] == [None]
 
-
-def test_unsupported_banner_version_falls_back_to_newest_spec() -> None:
-    """A version between the specs' ranges (no 8.6.x was released) is still ESBMC."""
-    output = "VERIFICATION SUCCESSFUL\nESBMC version 8.6.1 64-bit x86_64 linux\n"
-    assert detect_spec(output) is esbmc_spec
-    assert resolve_spec("esbmc", output) is esbmc_spec

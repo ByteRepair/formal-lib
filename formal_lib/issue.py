@@ -118,11 +118,8 @@ class Issue(BaseModel):
 
     @property
     def function_name(self) -> str | None:
-        """Function name at the violation site: the one the error-location
-        header names, else the innermost frame's name. The innermost frame
-        can be instrumentation (ESBMC's ``__ESBMC_contracts_original_*``
-        under --enforce-contract) or have no parsable name; a caller's name
-        is never substituted for it."""
+        """The error-location header's function name, else the innermost
+        frame's name (never a caller's)."""
         if self.error_location is not None and self.error_location.function_name:
             return self.error_location.function_name
         if self.stack_trace:

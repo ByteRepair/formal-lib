@@ -37,13 +37,12 @@ within a backend must not overlap (checked by ``hatch run check-specs``)."""
 
 
 def _first_detected(specs: list[IssueRegexSpec], output: str) -> IssueRegexSpec | None:
-    """First spec whose ``detect`` pattern matches the output and supports the
-    ``version`` it captures; when no matching spec supports that version, the
-    first matching spec.
+    """First detect-matching spec, preferring one that supports the captured
+    version.
 
     The one definition of detect-matching, so auto-detection and backend-scoped
     resolution can never pick different specs for the same log."""
-    matched: list[IssueRegexSpec] = []
+    fallback: IssueRegexSpec | None = None
     for spec in specs:
         match = re.search(spec.detect, output, re.MULTILINE) if spec.detect else None
         if match is None:
@@ -51,8 +50,8 @@ def _first_detected(specs: list[IssueRegexSpec], output: str) -> IssueRegexSpec 
         version = match.groupdict().get("version")
         if version is None or spec.supports(Version.parse(version)):
             return spec
-        matched.append(spec)
-    return matched[0] if matched else None
+        fallback = fallback or spec
+    return fallback
 
 
 def detect_spec(output: str) -> IssueRegexSpec:
