@@ -38,5 +38,19 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "property_id": "global.assertion.1",
+      "status": "failed",
+      "line_number": 1,
+      "description": "contract ensures"
+    },
+    {
+      "property_id": "div2.division-by-zero.1",
+      "status": "passed",
+      "line_number": 5,
+      "description": "division by zero"
+    }
+  ]
 }

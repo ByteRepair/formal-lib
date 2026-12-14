@@ -1,0 +1,100 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "fails",
+      "message": "x != 7",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "inv.c",
+          "name": "main",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "inv.c",
+        "line_idx": 3,
+        "column_idx": 2,
+        "function_name": "main"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "inv.c",
+          "name": "main",
+          "line_idx": 2,
+          "assignment": "x = 7 (00000000 00000000 00000000 00000111)"
+        },
+        {
+          "trace_index": 1,
+          "path": "inv.c",
+          "name": "main",
+          "line_idx": 3,
+          "assignment": null
+        }
+      ]
+    },
+    {
+      "error_type": "Unknown",
+      "message": "",
+      "stack_trace": [],
+      "severity": "error",
+      "error_location": null,
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "inv.c",
+          "name": "main",
+          "line_idx": 6,
+          "assignment": "k = 4294967295 (11111111 11111111 11111111 11111111)"
+        },
+        {
+          "trace_index": 1,
+          "path": "inv.c",
+          "name": "main",
+          "line_idx": 6,
+          "assignment": "n = 100 (00000000 00000000 00000000 01100100)"
+        }
+      ]
+    }
+  ],
+  "duration": 0.0,
+  "claims": [
+    {
+      "property_id": "main.assertion.1",
+      "status": "failed",
+      "line_number": 4,
+      "description": "fails"
+    },
+    {
+      "property_id": "main.assertion.2",
+      "status": "passed",
+      "line_number": 7,
+      "description": "loop invariant base case"
+    },
+    {
+      "property_id": "main.assertion.3",
+      "status": "passed",
+      "line_number": 7,
+      "description": "loop invariant inductive step"
+    },
+    {
+      "property_id": "main.assertion.4",
+      "status": "unknown",
+      "line_number": 8,
+      "description": "needs a stronger invariant (loop invariant too weak to prove this claim: the counterexample is against the havoc abstraction, not a reachable state of the program)"
+    },
+    {
+      "property_id": "main.assertion.5",
+      "status": "passed",
+      "line_number": 9,
+      "description": "holds"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from pydantic import Field, BaseModel, SerializeAsAny
 
+from formal_lib.claim import Claim
 from formal_lib.program_trace import ProgramTrace
 from formal_lib.issue import Issue, VerifierIssue
 
@@ -27,11 +28,21 @@ class VerifierOutput(BaseModel):
     """Execution time in seconds."""
     hints: list[str] = Field(default_factory=list, exclude=True)
     """Hints explaining missing data (e.g. verifier flags needed). Display only."""
+    claims: list[Claim] = Field(default_factory=list)
+    """Every claim of the verifier's per-claim results table, when it prints one
+    and the spec reads it. ``successful`` is False unless every claim passed."""
 
     @property
     def issue_count(self) -> int:
         """Total number of issues found."""
         return len(self.issues)
+
+    @property
+    def unknown_claims(self) -> list[Claim]:
+        """The claims the verifier could neither prove nor refute. They have no
+        issue, so a consumer reading only ``issues`` must read these too: a run
+        with one decided nothing about that claim."""
+        return [claim for claim in self.claims if claim.status == "unknown"]
 
     # Convenience methods
 

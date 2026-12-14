@@ -82,5 +82,6 @@
       "claim_kind": null
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": []
 }

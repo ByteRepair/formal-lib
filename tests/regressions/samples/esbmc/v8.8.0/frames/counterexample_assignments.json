@@ -53,5 +53,13 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "property_id": "main.assertion.1",
+      "status": "failed",
+      "line_number": 7,
+      "description": "no overflow"
+    }
+  ]
 }

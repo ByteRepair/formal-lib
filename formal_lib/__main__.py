@@ -16,6 +16,8 @@ from formal_lib.specs import SPECS, detect_spec, resolve_spec
 def pretty_print(result: VerifierOutput) -> None:
     status = "SUCCESS" if result.successful else "FAILURE"
     print(f"Verification: {status}")
+    for claim in result.unknown_claims:
+        print(f"Unknown claim: [{claim.property_id}] line {claim.line_number}: {claim.description}")
 
     if not result.issues:
         print("No issues found.")

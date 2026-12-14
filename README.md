@@ -100,6 +100,11 @@ result = result.filter_traces(project_files)
 
 for issue in result.issues:
     print(f"[{issue.severity}] {issue.error_type}: {issue.message}")
+
+# A claim the verifier could neither prove nor refute has no issue: a run can
+# fail on one claim and leave another undecided.
+for claim in result.unknown_claims:
+    print(f"[unknown] {claim.property_id}: {claim.description}")
 ```
 
 ### Passing ESBMC output to LiteLLM
