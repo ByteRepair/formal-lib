@@ -248,3 +248,19 @@ def test_function_name_does_not_substitute_a_caller() -> None:
         error_location=ErrorLocation(path=Path("t.cpp"), line_idx=9),
     )
     assert issue.function_name is None
+
+
+def test_location_is_none_when_innermost_frame_has_none() -> None:
+    """Without an error-location header, an innermost frame printed without a
+    location leaves the issue's location unknown rather than taking a caller's."""
+    issue = Issue(
+        error_type="assertion",
+        message="x > 0",
+        stack_trace=[
+            ProgramTrace(trace_index=0, path=Path("t.cpp"), name="main", line_idx=1),
+            ProgramTrace(trace_index=1, name="G"),
+        ],
+        severity="error",
+    )
+    assert (issue.file_path, issue.line_index, issue.line_number) == (None, None, None)
+    assert issue.stack_trace_formatted == "\tat main in t.cpp:2\n\tat G"

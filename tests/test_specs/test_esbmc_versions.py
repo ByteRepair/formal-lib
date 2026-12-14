@@ -56,3 +56,11 @@ def test_deep_stack_trace_parses() -> None:
     log = f"[Counterexample]\n\nViolated property:\n  file t.c line 1 column 1\nStack trace:\n{frames}  assertion x\n"
     issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
     assert (issue.error_type, len(issue.stack_trace)) == ("assertion x", 60)
+
+
+def test_deep_stack_of_empty_location_frames_parses() -> None:
+    """The same linearity for frames ESBMC prints with an empty location."""
+    frames = "".join(f"  f{i} at \n" for i in range(60))
+    log = f"[Counterexample]\n\nViolated property:\n  file t.c line 1 column 1\nStack trace:\n{frames}  assertion x\n"
+    issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
+    assert (issue.error_type, len(issue.stack_trace)) == ("assertion x", 60)
