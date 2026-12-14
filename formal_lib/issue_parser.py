@@ -146,12 +146,16 @@ class IssueSpecOutputParser:
 
             path_match = re.search(spec.path, entry_text)
             line_idx_match = re.search(spec.line_index, entry_text)
+            name_match = re.search(spec.name, entry_text)
+            name = name_match.group(1) if name_match and name_match.lastindex else None
             if not (path_match and line_idx_match):
+                # A stack frame without a file and line is still a frame; a
+                # counterexample state without one is malformed.
+                if not as_counterexample:
+                    traces.append(ProgramTrace(trace_index=trace_index, name=name))
                 continue
 
-            name_match = re.search(spec.name, entry_text)
             path = Path(path_match.group(1))
-            name = name_match.group(1) if name_match and name_match.lastindex else None
             line_idx = int(line_idx_match.group(1)) - 1  # Convert to 0-based
 
             if (

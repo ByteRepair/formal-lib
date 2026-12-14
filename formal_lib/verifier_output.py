@@ -46,12 +46,12 @@ class VerifierOutput(BaseModel):
         return max(self.issues, key=lambda issue: issue.severity_level)
 
     @property
-    def error_line(self) -> int:
+    def error_line(self) -> int | None:
         """Returns the line number where the error occurred."""
         return self.issues[0].line_number
 
     @property
-    def error_line_idx(self) -> int:
+    def error_line_idx(self) -> int | None:
         """Returns the line index where the error occurred (0-based)."""
         return self.issues[0].line_index
 

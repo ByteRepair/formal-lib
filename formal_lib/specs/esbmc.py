@@ -14,20 +14,24 @@ from formal_lib.specs.base import (
 )
 from formal_lib.version import Version, VersionRange
 
-# A located stack frame: "  <label> at file ...", label possibly with spaces
-# ("operator long"). A frame ESBMC prints without a location is a bare label,
-# indistinguishable from a description line, so it is read as one.
-_FRAME_LINE = r"[ \t]++[^\n]* at file [^\n]*\n"
+# A stack frame: "  <label> at <location>", label possibly with spaces
+# ("operator long"). ESBMC prints the location as its file, line, column and
+# function parts, each only when set, so it may be empty: "  G at " (a C++
+# static initialiser's constructor). A frame ESBMC prints with no " at " (a nil
+# location) is a bare label, indistinguishable from a description line, so it
+# is read as one.
+_FRAME_END = r" at (?:(?:file|line|column|function) [^\n]*)?$"
+_FRAME_LINE = r"[ \t]++[^\n]*" + _FRAME_END + r"\n"
 
 # Negative lookahead used at the start of a description-line capture.
 # Without it, the engine can backtrack the greedy frame-skip and capture
 # a frame line as the description (e.g. on strlen-style output, the
 # engine would skip 1 frame and capture "c:@F@strlen at file ..." rather
 # than skipping both frames and capturing "dereference failure: array
-# bounds violated"). The lookahead forbids " at file " in the current
+# bounds violated"). The lookahead forbids a frame ending in the current
 # line, so the description capture can only succeed on a real
 # description line.
-_NOT_FRAME = r"(?![^\n]* at file )"
+_NOT_FRAME = r"(?![^\n]*" + _FRAME_END + r")"
 
 # The "Violated property:" block prefix, shared by error_type / message
 # fallbacks and the dedicated error_location spec. Captures the
@@ -102,18 +106,16 @@ esbmc_spec: IssueRegexSpec = IssueRegexSpec(
         block=missing_hint("Needs --show-stacktrace")(
             r"Stack trace:\n(?:\s+[^\n]+\n)*"
         ),
-        # Full lines containing "file <path> line <num>", including any c:@ prefix.
-        # ESBMC prints frames deepest-first; deepest_first() reverses the
-        # captured list so stack_trace[-1] is the failure frame.
-        trace_entry=deepest_first()(
-            r"^[^\n]*\bfile\s+\S+\s+line\s+\d+[^\n]*"
-        ),
+        # Frame lines, located or not, including any c:@ prefix. ESBMC prints
+        # frames deepest-first; deepest_first() reverses the captured list so
+        # stack_trace[-1] is the failure frame.
+        trace_entry=deepest_first()(r"^[ \t]++[^\n]*" + _FRAME_END),
         trace_index=r"^",
         path=r"file\s+(\S+)",
         # The frame label is the function's name ("main", "operator long").
         # ESBMC prints the symbol id instead when it has no symbol for the
         # frame; an id ("c:@F@main") is not a name, so it yields None.
-        name=r"^[ \t]++(?!c:)(.+?) at file ",
+        name=r"^[ \t]++(?!c:)(.+?)" + _FRAME_END,
         line_index=r"line\s+(\d+)",
     ),
     # The "Violated property:" header carries the canonical violation site.
@@ -152,6 +154,6 @@ esbmc_pre_8_7_spec: IssueRegexSpec = replace(
     versions=[VersionRange(upper=Version.parse("8.6"))],
     stack_trace_spec=replace(
         esbmc_spec.stack_trace_spec,
-        name=r"^[ \t]+c:\S*@F@(\w+)(?:#[^\s@]*)? at file ",
+        name=r"^[ \t]+c:\S*@F@(\w+)(?:#[^\s@]*)?" + _FRAME_END,
     ),
 )

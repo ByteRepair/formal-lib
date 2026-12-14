@@ -77,9 +77,10 @@ class Issue(BaseModel):
 
     def _loc(self, el_attr: str, frame_attr: str):
         """Return ``error_location.<el_attr>`` if set, else
-        ``stack_trace[-1].<frame_attr>``. Raises ``IndexError`` if both
-        are absent — callers that need a None-safe fallback should guard
-        on ``stack_trace`` themselves."""
+        ``stack_trace[-1].<frame_attr>``, which is None for a frame printed
+        without a location. Raises ``IndexError`` if both are absent —
+        callers that need a None-safe fallback should guard on
+        ``stack_trace`` themselves."""
         if self.error_location is not None:
             return getattr(self.error_location, el_attr)
         return getattr(self.stack_trace[-1], frame_attr)
@@ -95,16 +96,17 @@ class Issue(BaseModel):
                 return 2
 
     @property
-    def file_path(self) -> Path:
+    def file_path(self) -> Path | None:
         return self._loc("path", "path")
 
     @property
-    def line_index(self) -> int:
+    def line_index(self) -> int | None:
         return self._loc("line_idx", "line_idx")
 
     @property
-    def line_number(self) -> int:
-        return self.line_index + 1
+    def line_number(self) -> int | None:
+        idx = self.line_index
+        return idx + 1 if idx is not None else None
 
     @property
     def column_index(self) -> int | None:
@@ -141,6 +143,9 @@ class Issue(BaseModel):
         lines = []
         for trace in self.stack_trace:
             func_name = trace.name if trace.name else "<unknown>"
+            if trace.line_idx is None:
+                lines.append(f"\tat {func_name}")
+                continue
             line_num = trace.line_idx + 1  # Convert to 1-based
             lines.append(f"\tat {func_name} in {trace.path}:{line_num}")
         return "\n".join(lines)

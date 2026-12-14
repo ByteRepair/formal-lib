@@ -1,0 +1,42 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "dereference failure: NULL pointer",
+      "message": "CWE: CWE-476",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": null,
+          "name": "G",
+          "line_idx": null
+        },
+        {
+          "trace_index": 1,
+          "path": "static_init.cpp",
+          "name": "read",
+          "line_idx": 4
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "static_init.cpp",
+        "line_idx": 1,
+        "column_idx": 13,
+        "function_name": "read"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "static_init.cpp",
+          "name": "read",
+          "line_idx": 1,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0
+}
