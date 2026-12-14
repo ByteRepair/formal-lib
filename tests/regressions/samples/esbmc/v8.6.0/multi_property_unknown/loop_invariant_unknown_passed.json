@@ -30,30 +30,40 @@
   "duration": 0.0,
   "claims": [
     {
+      "file": "inv_nofail.c",
+      "function": "main",
       "property_id": "main.assertion.1",
       "status": "passed",
       "line_number": 4,
       "description": "fails"
     },
     {
+      "file": "inv_nofail.c",
+      "function": "main",
       "property_id": "main.assertion.2",
       "status": "passed",
       "line_number": 7,
       "description": "loop invariant base case"
     },
     {
+      "file": "inv_nofail.c",
+      "function": "main",
       "property_id": "main.assertion.3",
       "status": "passed",
       "line_number": 7,
       "description": "loop invariant inductive step"
     },
     {
+      "file": "inv_nofail.c",
+      "function": "main",
       "property_id": "main.assertion.4",
       "status": "unknown",
       "line_number": 8,
       "description": "needs a stronger invariant (loop invariant too weak to prove this claim: the counterexample is against the havoc abstraction, not a reachable state of the program)"
     },
     {
+      "file": "inv_nofail.c",
+      "function": "main",
       "property_id": "main.assertion.5",
       "status": "passed",
       "line_number": 9,

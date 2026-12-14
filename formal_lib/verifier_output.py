@@ -40,8 +40,7 @@ class VerifierOutput(BaseModel):
     @property
     def unknown_claims(self) -> list[Claim]:
         """The claims the verifier could neither prove nor refute. They have no
-        issue, so a consumer reading only ``issues`` must read these too: a run
-        with one decided nothing about that claim."""
+        issue, so a consumer reading only ``issues`` must read these too."""
         return [claim for claim in self.claims if claim.status == "unknown"]
 
     # Convenience methods

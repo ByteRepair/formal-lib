@@ -16,9 +16,10 @@ _NO_TRACE = StackTraceRegexSpec(
 )
 
 
-# A line ``CLAIM <label> <id>`` is one claim row.
+# Lines ``CLAIM <label> <id> <line> <description>`` under a ``FILE <path>`` header.
 _CLAIMS = ClaimRegexSpec(
-    block=r"^CLAIM.*",
+    block=r"^FILE.*",
+    group=r"^FILE (?P<file>\S+)(?P<function>)?\n(?:CLAIM[^\n]*\n?)+",
     entry=r"^CLAIM (?P<status>\w+) (?P<property_id>\S+) (?P<line>\d+) (?P<description>.*)$",
     statuses={"OK": "passed", "BAD": "failed", "HUH": "unknown"},
 )
@@ -104,12 +105,12 @@ def test_both_patterns_failure_wins() -> None:
 # --- claims: every claim must pass ---
 
 def test_every_claim_passed_passes() -> None:
-    assert _verdict("CLAIM OK a.1 3 x\nPASS", success=r"PASS") is True
+    assert _verdict("FILE m.c\nCLAIM OK a.1 3 x\nPASS", success=r"PASS") is True
 
 
 def test_unknown_claim_fails_beside_a_success_line() -> None:
     """An undecided claim has no issue, so only the claims gate sees it."""
-    output = _parse("CLAIM OK a.1 3 x\nCLAIM HUH a.2 4 y (why)\nPASS", success=r"PASS")
+    output = _parse("FILE m.c\nCLAIM OK a.1 3 x\nCLAIM HUH a.2 4 y (why)\nPASS", success=r"PASS")
     assert output.successful is False
     assert [c.property_id for c in output.unknown_claims] == ["a.2"]
     assert output.unknown_claims[0].description == "y (why)"
@@ -117,6 +118,6 @@ def test_unknown_claim_fails_beside_a_success_line() -> None:
 
 def test_unmapped_label_reads_unknown() -> None:
     """A label the spec does not list can never read as a proof."""
-    output = _parse("CLAIM NEWLABEL a.1 3 x\nPASS", success=r"PASS")
+    output = _parse("FILE m.c\nCLAIM NEWLABEL a.1 3 x\nPASS", success=r"PASS")
     assert output.successful is False
     assert [c.status for c in output.claims] == ["unknown"]

@@ -209,15 +209,19 @@ class CounterexampleRegexSpec(StackTraceRegexSpec):
 class ClaimRegexSpec:
     """Regex specification for a verifier's per-claim results table.
 
-    ``block`` selects each table (re.MULTILINE | re.DOTALL); ``entry`` matches
-    one claim row within it (re.MULTILINE), with the named groups ``status``,
-    ``property_id``, ``line`` and ``description``.
+    ``block`` selects each table (re.MULTILINE | re.DOTALL); ``group`` each
+    run of rows under one location header in it, with the named groups
+    ``file`` and optional ``function``; ``entry`` each row of a group, with the
+    named groups ``status``, ``property_id``, ``line`` and ``description``
+    (both re.MULTILINE).
     """
 
     block: str
     """Regex selecting a results table."""
+    group: str
+    """Regex selecting the rows under one location header."""
     entry: str
-    """Regex matching one claim row, with the named groups above."""
+    """Regex matching one claim row."""
     statuses: dict[str, ClaimStatus]
     """The verifier's status labels. A label not listed reads ``unknown``, so a
     new label can never read as a proof."""

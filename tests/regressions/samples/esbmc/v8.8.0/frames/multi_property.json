@@ -159,30 +159,40 @@
   "duration": 0.0,
   "claims": [
     {
+      "file": "mixed.c",
+      "function": "deref",
       "property_id": "deref.assertion.1",
       "status": "passed",
       "line_number": 1,
       "description": "dereference failure: Incorrect alignment when accessing data object"
     },
     {
+      "file": "mixed.c",
+      "function": "deref",
       "property_id": "deref.null-pointer-dereference.1",
       "status": "failed",
       "line_number": 1,
       "description": "dereference failure: NULL pointer"
     },
     {
+      "file": "mixed.c",
+      "function": "main",
       "property_id": "main.assertion.1",
       "status": "failed",
       "line_number": 5,
       "description": "x not 3"
     },
     {
+      "file": "mixed.c",
+      "function": "main",
       "property_id": "main.array-bounds-violated.1",
       "status": "failed",
       "line_number": 8,
       "description": "array bounds violated: array `a' lower bound"
     },
     {
+      "file": "mixed.c",
+      "function": "main",
       "property_id": "main.array-bounds-violated.2",
       "status": "failed",
       "line_number": 8,

@@ -17,7 +17,10 @@ def pretty_print(result: VerifierOutput) -> None:
     status = "SUCCESS" if result.successful else "FAILURE"
     print(f"Verification: {status}")
     for claim in result.unknown_claims:
-        print(f"Unknown claim: [{claim.property_id}] line {claim.line_number}: {claim.description}")
+        print(
+            f"Unknown claim: {claim.file}:{claim.line_number} "
+            f"[{claim.property_id}] {claim.description}"
+        )
 
     if not result.issues:
         print("No issues found.")

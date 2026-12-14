@@ -56,6 +56,8 @@
   "duration": 0.0,
   "claims": [
     {
+      "file": "cex.c",
+      "function": "main",
       "property_id": "main.assertion.1",
       "status": "failed",
       "line_number": 7,

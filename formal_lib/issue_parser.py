@@ -68,18 +68,21 @@ class IssueSpecOutputParser:
     def _parse_claims(output: str, spec: ClaimRegexSpec) -> list[Claim]:
         """Every claim row of every results table in ``output``."""
         rows = (
-            row
+            (group, row)
             for table in re.finditer(spec.block, output, re.MULTILINE | re.DOTALL)
-            for row in re.finditer(spec.entry, table.group(0), re.MULTILINE)
+            for group in re.finditer(spec.group, table.group(0), re.MULTILINE)
+            for row in re.finditer(spec.entry, group.group(0), re.MULTILINE)
         )
         return [
             Claim(
+                file=Path(group["file"]),
+                function=group["function"],
                 property_id=row["property_id"],
                 status=spec.statuses.get(row["status"], "unknown"),
                 line_number=int(row["line"]),
                 description=row["description"],
             )
-            for row in rows
+            for group, row in rows
         ]
 
     def _is_successful(

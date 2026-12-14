@@ -41,24 +41,32 @@
   "duration": 0.0,
   "claims": [
     {
+      "file": "static_init.cpp",
+      "function": "G",
       "property_id": "G.object-out-of-bounds.1",
       "status": "passed",
       "line_number": 5,
       "description": "dereference failure: Access to object out of bounds"
     },
     {
+      "file": "static_init.cpp",
+      "function": "G",
       "property_id": "G.assertion.1",
       "status": "passed",
       "line_number": 5,
       "description": "dereference failure: Incorrect alignment when accessing data object"
     },
     {
+      "file": "static_init.cpp",
+      "function": "read",
       "property_id": "read.assertion.1",
       "status": "passed",
       "line_number": 2,
       "description": "dereference failure: Incorrect alignment when accessing data object"
     },
     {
+      "file": "static_init.cpp",
+      "function": "read",
       "property_id": "read.null-pointer-dereference.1",
       "status": "failed",
       "line_number": 2,

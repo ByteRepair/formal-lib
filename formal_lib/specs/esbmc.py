@@ -69,14 +69,19 @@ def _description_pattern(*, after_stack_trace: bool, line_offset: int) -> str:
 _UNWIND_LINE = r"[ \t]+(unwinding assertion loop \d+)[ \t]*$"
 _as_unwind = format_match(lambda _: "unwind")
 
-# The `** Results:` table, one row per claim:
+# The `** Results:` table, up to its `** N of M properties ...` summary: rows
+# under a "<file>[, function <name>]" header, each
 # "  UNKNOWN      [main.assertion.2]  line 7  <description>[ (<note>)]".
-# It ends at the `** N of M properties ...` summary.
+# The note is not split off: a description may itself end in parentheses.
 _CLAIMS = ClaimRegexSpec(
     block=r"^\*\* Results:\n.*?(?=^\*\* |\Z)",
+    group=(
+        r"^(?P<file>[^ \t\n][^\n]*?)(?:, function (?P<function>[^\n]+))?\n"
+        r"(?:[ \t][^\n]*(?:\n|\Z))+"
+    ),
     entry=(
         r"^[ \t]+(?P<status>[A-Z]+(?: [A-Z]+)*)[ \t]+\[(?P<property_id>[^\]\n]+)\]"
-        r"[ \t]+line[ \t]+(?P<line>\d+)[ \t]+(?P<description>[^\n]*?)[ \t]*$"
+        r"[ \t]+line[ \t]+(?P<line>\d+)[ \t]+(?P<description>[^\n]*\S)[ \t]*$"
     ),
     statuses={
         "PASSED": "passed",

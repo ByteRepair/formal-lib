@@ -41,36 +41,48 @@
   "duration": 0.0,
   "claims": [
     {
+      "file": "fresh.c",
+      "function": null,
       "property_id": "global.free-non-zero-offset.1",
       "status": "passed",
       "line_number": 2,
       "description": "Operand of free must have zero pointer offset"
     },
     {
+      "file": "fresh.c",
+      "function": null,
       "property_id": "global.invalidated-dynamic-object-freed.1",
       "status": "not_checked",
       "line_number": 2,
       "description": "dereference failure: invalidated dynamic object freed"
     },
     {
+      "file": "fresh.c",
+      "function": "my_len",
       "property_id": "my_len.assertion.1",
       "status": "passed",
       "line_number": 6,
       "description": "dereference failure: Incorrect alignment when accessing data object"
     },
     {
+      "file": "fresh.c",
+      "function": "my_len",
       "property_id": "my_len.null-pointer-dereference.1",
       "status": "not_checked",
       "line_number": 6,
       "description": "dereference failure: NULL pointer"
     },
     {
+      "file": "fresh.c",
+      "function": "my_len",
       "property_id": "my_len.heap-array-bounds-violated.1",
       "status": "failed",
       "line_number": 6,
       "description": "dereference failure: array bounds violated: heap object"
     },
     {
+      "file": "fresh.c",
+      "function": "my_len",
       "property_id": "my_len.invalidated-dynamic-object.1",
       "status": "not_checked",
       "line_number": 6,
