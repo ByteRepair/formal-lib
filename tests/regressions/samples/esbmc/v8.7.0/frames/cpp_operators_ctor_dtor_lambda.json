@@ -340,5 +340,199 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "ops.cpp",
+      "function": "X",
+      "property_id": "X.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 4,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "X",
+      "property_id": "X.assertion.1",
+      "status": "passed",
+      "line_number": 4,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "X",
+      "property_id": "X.assertion.2",
+      "status": "failed",
+      "line_number": 4,
+      "description": "assertion a != 9"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "get",
+      "property_id": "get.assertion.1",
+      "status": "failed",
+      "line_number": 11,
+      "description": "assertion t != 3"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "get",
+      "property_id": "get.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 11,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "get",
+      "property_id": "get.assertion.2",
+      "status": "passed",
+      "line_number": 11,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "get",
+      "property_id": "get.object-out-of-bounds.2",
+      "status": "passed",
+      "line_number": 11,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "get",
+      "property_id": "get.assertion.3",
+      "status": "passed",
+      "line_number": 11,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator long",
+      "property_id": "operator long.assertion.1",
+      "status": "failed",
+      "line_number": 8,
+      "description": "assertion v != 5"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator long",
+      "property_id": "operator long.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 8,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator long",
+      "property_id": "operator long.assertion.2",
+      "status": "passed",
+      "line_number": 8,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator long",
+      "property_id": "operator long.object-out-of-bounds.2",
+      "status": "passed",
+      "line_number": 8,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator long",
+      "property_id": "operator long.assertion.3",
+      "status": "passed",
+      "line_number": 8,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator()",
+      "property_id": "operator().assertion.1",
+      "status": "failed",
+      "line_number": 7,
+      "description": "assertion a != 6"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator()",
+      "property_id": "operator().assertion.2",
+      "status": "failed",
+      "line_number": 22,
+      "description": "assertion q != 2"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<",
+      "property_id": "operator<.assertion.1",
+      "status": "failed",
+      "line_number": 6,
+      "description": "assertion v != 7"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<",
+      "property_id": "operator<.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 6,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<",
+      "property_id": "operator<.assertion.2",
+      "status": "passed",
+      "line_number": 6,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<",
+      "property_id": "operator<.object-out-of-bounds.2",
+      "status": "passed",
+      "line_number": 6,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<",
+      "property_id": "operator<.assertion.3",
+      "status": "passed",
+      "line_number": 6,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "operator<<",
+      "property_id": "operator<<.assertion.1",
+      "status": "failed",
+      "line_number": 9,
+      "description": "assertion a != 4"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "~X",
+      "property_id": "~X.assertion.1",
+      "status": "failed",
+      "line_number": 5,
+      "description": "assertion v != 8"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "~X",
+      "property_id": "~X.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 5,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "ops.cpp",
+      "function": "~X",
+      "property_id": "~X.assertion.2",
+      "status": "passed",
+      "line_number": 5,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    }
+  ]
 }

@@ -48,6 +48,7 @@ The library uses a **specification-driven regex parsing** pattern with three lay
 - `Issue` / `VerifierIssue` (`issue.py`) — error type, message, severity, stack trace; `VerifierIssue` adds counterexample traces
 - `ProgramTrace` / `CounterexampleProgramTrace` (`program_trace.py`) — file path, line number, function name; counterexample variant adds variable assignments
 - `VerifierOutput` (`verifier_output.py`) — result container with `successful` bool, issues list, convenience properties for primary issue access
+- `Claim` (`claim.py`) — one row of a verifier's per-claim results table, read through an optional `ClaimRegexSpec`; `VerifierOutput.claims` holds every row and `unknown_claims` the undecided ones, which have no issue. `successful` is False unless every claim passed.
 
 **CLI** (`__main__.py`) — reads from stdin or runs a command after `--`, selects spec via `--backend` (auto-detected when omitted), outputs in `pretty`/`json`/`json-compact` format.
 

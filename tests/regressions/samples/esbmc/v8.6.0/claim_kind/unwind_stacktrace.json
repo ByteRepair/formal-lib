@@ -32,5 +32,15 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "loop.c",
+      "function": "main",
+      "property_id": "main.assertion.1",
+      "status": "failed",
+      "line_number": 3,
+      "description": "unwinding assertion loop 3"
+    }
+  ]
 }

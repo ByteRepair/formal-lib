@@ -1,0 +1,88 @@
+[CONFIG] loaded show-stacktrace = true
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing inv.c
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.188s
+Processing 1 loop invariant
+GOTO program processing time: 0.000s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (29 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 14 assignments)
+Generated 5 VCC(s), 4 remaining after simplification (15 assignments)
+No solver specified; defaulting to bitwuzla
+Slicing time: 0.000s (removed 4 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'fails at file inv.c line 4 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 1 file inv.c line 3 column 3 function main thread 0
+----------------------------------------------------
+  x = 7 (00000000 00000000 00000000 00000111)
+
+State 2 file inv.c line 4 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file inv.c line 4 column 3 function main
+Stack trace:
+  c:@F@main at file inv.c line 2 column 1
+  fails
+  x != 7
+
+Slicing time: 0.000s (removed 5 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'loop invariant inductive step at file inv.c line 7 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+Slicing time: 0.000s (removed 4 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'needs a stronger invariant at file inv.c line 8 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.000s
+No solver specified; defaulting to bitwuzla
+
+[Counterexample]
+
+
+State 1 file inv.c line 7 column 3 function main thread 0
+----------------------------------------------------
+  k = 4294967295 (11111111 11111111 11111111 11111111)
+
+State 2 file inv.c line 7 column 3 function main thread 0
+----------------------------------------------------
+  n = 100 (00000000 00000000 00000000 01100100)
+
+Slicing time: 0.000s (removed 5 assignments)
+No solver specified; defaulting to bitwuzla
+Solving claim 'holds at file inv.c line 9 column 3 function main' with solver Bitwuzla 0.9.0
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Bitwuzla 0.9.0
+Runtime decision procedure: 0.001s
+No solver specified; defaulting to bitwuzla
+BMC program time: 0.008s
+
+** Results:
+inv.c, function main
+  FAILED       [main.assertion.1]  line 4  fails
+  PASSED       [main.assertion.2]  line 7  loop invariant base case
+  PASSED       [main.assertion.3]  line 7  loop invariant inductive step
+  UNKNOWN      [main.assertion.4]  line 8  needs a stronger invariant (loop invariant too weak to prove this claim: the counterexample is against the havoc abstraction, not a reachable state of the program)
+  PASSED       [main.assertion.5]  line 9  holds
+
+** 1 of 5 properties failed, 3 passed, 1 unknown
+Solver: Bitwuzla 0.9.0 • Decision procedure total time: 0.001s • Avg: 0.000s/property
+
+VERIFICATION FAILED
+ESBMC version 8.6.0 64-bit x86_64 linux

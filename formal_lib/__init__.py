@@ -5,6 +5,7 @@ from formal_lib.verifier_runner import VerifierRunner
 from formal_lib.verifier_output import VerifierOutput
 from formal_lib.issue_parser import IssueSpecOutputParser
 from formal_lib.issue import Issue, VerifierIssue
+from formal_lib.claim import Claim, ClaimStatus
 from formal_lib.specs import (
     SPECS,
     detect_spec,
@@ -24,6 +25,8 @@ __all__ = [
     "IssueSpecOutputParser",
     "Issue",
     "VerifierIssue",
+    "Claim",
+    "ClaimStatus",
     "SPECS",
     "Version",
     "VersionRange",

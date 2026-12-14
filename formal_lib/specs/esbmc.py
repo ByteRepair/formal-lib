@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from formal_lib.specs.base import (
+    ClaimRegexSpec,
     CounterexampleRegexSpec,
     ErrorLocationRegexSpec,
     IssueRegexSpec,
@@ -68,12 +69,35 @@ def _description_pattern(*, after_stack_trace: bool, line_offset: int) -> str:
 _UNWIND_LINE = r"[ \t]+(unwinding assertion loop \d+)[ \t]*$"
 _as_unwind = format_match(lambda _: "unwind")
 
+# The `** Results:` table, up to its `** N of M properties ...` summary: rows
+# under a "<file>[, function <name>]" header, each
+# "  UNKNOWN      [main.assertion.2]  line 7  <description>[ (<note>)]".
+# The note is not split off: a description may itself end in parentheses.
+_CLAIMS = ClaimRegexSpec(
+    block=r"^\*\* Results:\n.*?(?=^\*\* |\Z)",
+    group=(
+        r"^(?P<file>[^ \t\n][^\n]*?)(?:, function (?P<function>[^\n]+))?\n"
+        r"(?:[ \t][^\n]*(?:\n|\Z))+"
+    ),
+    entry=(
+        r"^[ \t]+(?P<status>[A-Z]+(?: [A-Z]+)*)[ \t]+\[(?P<property_id>[^\]\n]+)\]"
+        r"[ \t]+line[ \t]+(?P<line>\d+)[ \t]+(?P<description>[^\n]*\S)[ \t]*$"
+    ),
+    statuses={
+        "PASSED": "passed",
+        "FAILED": "failed",
+        "UNKNOWN": "unknown",
+        "NOT CHECKED": "not_checked",
+    },
+)
+
 
 esbmc_spec: IssueRegexSpec = IssueRegexSpec(
     # Detect ESBMC by its version banner (e.g. "ESBMC version 8.1.0 64-bit x86_64 linux").
     detect=r"^ESBMC version (?P<version>\d+(?:\.\d+)*)",
     versions=[VersionRange(Version.parse("8.7"))],
     success=r"^VERIFICATION SUCCESSFUL$",
+    claims=_CLAIMS,
     # Each [Counterexample] section is an issue block.
     # Matches from [Counterexample] to the next one or end of string.
     block=r"\[Counterexample\].*?(?=\[Counterexample\]|\Z)",

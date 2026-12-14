@@ -7,6 +7,7 @@ from typing import Any, Protocol
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from formal_lib.claim import ClaimStatus
 from formal_lib.version import Version, VersionRange, as_range
 
 
@@ -204,6 +205,28 @@ class CounterexampleRegexSpec(StackTraceRegexSpec):
     """Regex pattern to extract the variable assignment from a trace entry."""
 
 
+@dataclass
+class ClaimRegexSpec:
+    """Regex specification for a verifier's per-claim results table.
+
+    ``block`` selects each table (re.MULTILINE | re.DOTALL); ``group`` each
+    run of rows under one location header in it, with the named groups
+    ``file`` and optional ``function``; ``entry`` each row of a group, with the
+    named groups ``status``, ``property_id``, ``line`` and ``description``
+    (both re.MULTILINE).
+    """
+
+    block: str
+    """Regex selecting a results table."""
+    group: str
+    """Regex selecting the rows under one location header."""
+    entry: str
+    """Regex matching one claim row."""
+    statuses: dict[str, ClaimStatus]
+    """The verifier's status labels. A label not listed reads ``unknown``, so a
+    new label can never read as a proof."""
+
+
 class CachePropertiesFn(Protocol):
     """Protocol for computing cache properties from verify_source args."""
 
@@ -265,6 +288,9 @@ class IssueRegexSpec:
     claim_kind: str | None = None
     """Optional regex with one capture group for the violated property's class
     (``Issue.claim_kind``). ``None`` leaves it unset."""
+    claims: ClaimRegexSpec | None = None
+    """Optional specification of the verifier's per-claim results table
+    (``VerifierOutput.claims``). ``None`` leaves the list empty."""
     success: str | None = None
     """Regex whose match confirms the run PASSED — a positive verdict line such as
     ESBMC/CBMC's ``VERIFICATION SUCCESSFUL``. Fail-closed: when set and it does not

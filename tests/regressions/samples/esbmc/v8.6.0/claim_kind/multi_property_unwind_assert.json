@@ -69,5 +69,23 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "loop_assert.c",
+      "function": "main",
+      "property_id": "main.assertion.1",
+      "status": "failed",
+      "line_number": 5,
+      "description": "assertion n != 5"
+    },
+    {
+      "file": "loop_assert.c",
+      "function": "main",
+      "property_id": "main.assertion.2",
+      "status": "failed",
+      "line_number": 7,
+      "description": "unwinding assertion loop 3"
+    }
+  ]
 }

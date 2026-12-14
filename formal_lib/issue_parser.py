@@ -6,12 +6,14 @@ import re
 from typing import cast, get_args
 from pathlib import Path
 
+from formal_lib.claim import Claim
 from formal_lib.program_trace import ProgramTrace, CounterexampleProgramTrace
 from formal_lib.verifier_output import VerifierOutput
 from formal_lib.issue import ErrorLocation, Issue, IssueSeverities, VerifierIssue
 from formal_lib.regex import ANSI_ESCAPE_PATTERN
 from formal_lib.specs.base import (
     AnnotatedPattern,
+    ClaimRegexSpec,
     CounterexampleRegexSpec,
     DeepestFirstPattern,
     ErrorLocationRegexSpec,
@@ -42,8 +44,9 @@ class IssueSpecOutputParser:
             for match in re.finditer(spec.block, output, re.DOTALL | re.MULTILINE)
         ]
         issues: list[Issue] = [self._parse_issue(block) for block in issue_blocks]
+        claims = self._parse_claims(output, spec.claims) if spec.claims else []
 
-        successful = self._is_successful(output, issues)
+        successful = self._is_successful(output, issues, claims)
 
         # Collect hints from annotated blocks that failed to match.
         hints: list[str] = []
@@ -58,12 +61,37 @@ class IssueSpecOutputParser:
             output=output,
             duration=duration,
             hints=hints,
+            claims=claims,
         )
 
-    def _is_successful(self, output: str, issues: list[Issue]) -> bool:
-        """Return whether the run passed: no error-severity issue, and — when the
-        spec sets them — the ``success`` pattern matched and the ``failure`` pattern
-        did not. Warning/info issues never flip the verdict.
+    @staticmethod
+    def _parse_claims(output: str, spec: ClaimRegexSpec) -> list[Claim]:
+        """Every claim row of every results table in ``output``."""
+        rows = (
+            (group, row)
+            for table in re.finditer(spec.block, output, re.MULTILINE | re.DOTALL)
+            for group in re.finditer(spec.group, table.group(0), re.MULTILINE)
+            for row in re.finditer(spec.entry, group.group(0), re.MULTILINE)
+        )
+        return [
+            Claim(
+                file=Path(group["file"]),
+                function=group["function"],
+                property_id=row["property_id"],
+                status=spec.statuses.get(row["status"], "unknown"),
+                line_number=int(row["line"]),
+                description=row["description"],
+            )
+            for group, row in rows
+        ]
+
+    def _is_successful(
+        self, output: str, issues: list[Issue], claims: list[Claim]
+    ) -> bool:
+        """Return whether the run passed: no error-severity issue, every claim
+        passed, and — when the spec sets them — the ``success`` pattern matched
+        and the ``failure`` pattern did not. Warning/info issues never flip the
+        verdict.
 
         The error-issue baseline and the ``failure`` pattern are independent failure
         signals, so a failure missed by one is still caught by the other; ``success``
@@ -71,6 +99,8 @@ class IssueSpecOutputParser:
         """
         spec = self.regex_spec
         if any(issue.severity == "error" for issue in issues):
+            return False
+        if any(claim.status != "passed" for claim in claims):
             return False
         if spec.success is not None and not re.search(
             spec.success, output, re.MULTILINE

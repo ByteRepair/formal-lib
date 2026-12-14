@@ -6,8 +6,8 @@ Uses a tiny synthetic spec: a line ``ISSUE <severity>`` becomes one issue of tha
 severity, and ``PASS`` / ``FAIL`` markers drive the ``success`` / ``failure`` patterns.
 """
 
-from formal_lib import IssueSpecOutputParser
-from formal_lib.specs.base import IssueRegexSpec, StackTraceRegexSpec
+from formal_lib import IssueSpecOutputParser, VerifierOutput
+from formal_lib.specs.base import ClaimRegexSpec, IssueRegexSpec, StackTraceRegexSpec
 
 # A stack-trace spec whose block never matches, so issues have an empty stack trace.
 _NO_TRACE = StackTraceRegexSpec(
@@ -16,17 +16,31 @@ _NO_TRACE = StackTraceRegexSpec(
 )
 
 
-def _verdict(output: str, *, success: str | None = None, failure: str | None = None) -> bool:
+# Lines ``CLAIM <label> <id> <line> <description>`` under a ``FILE <path>`` header.
+_CLAIMS = ClaimRegexSpec(
+    block=r"^FILE.*",
+    group=r"^FILE (?P<file>\S+)(?P<function>)?\n(?:CLAIM[^\n]*\n?)+",
+    entry=r"^CLAIM (?P<status>\w+) (?P<property_id>\S+) (?P<line>\d+) (?P<description>.*)$",
+    statuses={"OK": "passed", "BAD": "failed", "HUH": "unknown"},
+)
+
+
+def _parse(output: str, *, success: str | None = None, failure: str | None = None) -> VerifierOutput:
     spec = IssueRegexSpec(
         block=r"^ISSUE \w+$",
         error_type=r"^(ISSUE)",
         message=r"^ISSUE (\w+)",
         severity=r"^ISSUE (\w+)",
         stack_trace_spec=_NO_TRACE,
+        claims=_CLAIMS,
         success=success,
         failure=failure,
     )
-    return IssueSpecOutputParser(spec).parse_output(output).successful
+    return IssueSpecOutputParser(spec).parse_output(output)
+
+
+def _verdict(output: str, *, success: str | None = None, failure: str | None = None) -> bool:
+    return _parse(output, success=success, failure=failure).successful
 
 
 # --- data-driven baseline (no patterns) ---
@@ -86,3 +100,24 @@ def test_both_patterns_failure_wins() -> None:
     allows it), the failure gate wins over a matching success line."""
     assert _verdict("PASS", success=r"PASS", failure=r"FAIL") is True
     assert _verdict("PASS\nFAIL", success=r"PASS", failure=r"FAIL") is False
+
+
+# --- claims: every claim must pass ---
+
+def test_every_claim_passed_passes() -> None:
+    assert _verdict("FILE m.c\nCLAIM OK a.1 3 x\nPASS", success=r"PASS") is True
+
+
+def test_unknown_claim_fails_beside_a_success_line() -> None:
+    """An undecided claim has no issue, so only the claims gate sees it."""
+    output = _parse("FILE m.c\nCLAIM OK a.1 3 x\nCLAIM HUH a.2 4 y (why)\nPASS", success=r"PASS")
+    assert output.successful is False
+    assert [c.property_id for c in output.unknown_claims] == ["a.2"]
+    assert output.unknown_claims[0].description == "y (why)"
+
+
+def test_unmapped_label_reads_unknown() -> None:
+    """A label the spec does not list can never read as a proof."""
+    output = _parse("FILE m.c\nCLAIM NEWLABEL a.1 3 x\nPASS", success=r"PASS")
+    assert output.successful is False
+    assert [c.status for c in output.claims] == ["unknown"]

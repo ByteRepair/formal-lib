@@ -32,5 +32,15 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "h.c",
+      "function": "h",
+      "property_id": "h.assertion.1",
+      "status": "failed",
+      "line_number": 2,
+      "description": "x not 3"
+    }
+  ]
 }

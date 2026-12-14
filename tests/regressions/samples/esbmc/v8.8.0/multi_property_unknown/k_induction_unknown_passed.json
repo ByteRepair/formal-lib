@@ -1,0 +1,31 @@
+{
+  "successful": false,
+  "issues": [],
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "kind_nofail.c",
+      "function": "main",
+      "property_id": "main.assertion.1",
+      "status": "passed",
+      "line_number": 4,
+      "description": "fails"
+    },
+    {
+      "file": "kind_nofail.c",
+      "function": "main",
+      "property_id": "main.assertion.2",
+      "status": "unknown",
+      "line_number": 7,
+      "description": "needs a stronger invariant (inductive step could not prove this claim)"
+    },
+    {
+      "file": "kind_nofail.c",
+      "function": "main",
+      "property_id": "main.assertion.3",
+      "status": "passed",
+      "line_number": 8,
+      "description": "holds"
+    }
+  ]
+}

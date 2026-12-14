@@ -32,5 +32,31 @@
       ]
     }
   ],
-  "duration": 0.0
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "multi.c",
+      "function": "g",
+      "property_id": "g.object-out-of-bounds.1",
+      "status": "passed",
+      "line_number": 1,
+      "description": "dereference failure: Access to object out of bounds"
+    },
+    {
+      "file": "multi.c",
+      "function": "g",
+      "property_id": "g.assertion.1",
+      "status": "passed",
+      "line_number": 1,
+      "description": "dereference failure: Incorrect alignment when accessing data object"
+    },
+    {
+      "file": "multi.c",
+      "function": "g",
+      "property_id": "g.null-pointer-dereference.1",
+      "status": "failed",
+      "line_number": 1,
+      "description": "dereference failure: NULL pointer"
+    }
+  ]
 }

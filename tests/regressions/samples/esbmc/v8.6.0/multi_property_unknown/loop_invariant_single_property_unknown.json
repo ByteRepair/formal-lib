@@ -1,0 +1,84 @@
+{
+  "successful": false,
+  "issues": [
+    {
+      "error_type": "needs a stronger invariant",
+      "message": "k == 200",
+      "stack_trace": [
+        {
+          "trace_index": 0,
+          "path": "order.c",
+          "name": "main",
+          "line_idx": 1
+        }
+      ],
+      "severity": "error",
+      "error_location": {
+        "path": "order.c",
+        "line_idx": 5,
+        "column_idx": 2,
+        "function_name": "main"
+      },
+      "property_id": null,
+      "claim_kind": null,
+      "counterexample": [
+        {
+          "trace_index": 0,
+          "path": "order.c",
+          "name": "main",
+          "line_idx": 4,
+          "assignment": "k = 2147483648 (10000000 00000000 00000000 00000000)"
+        },
+        {
+          "trace_index": 1,
+          "path": "order.c",
+          "name": "main",
+          "line_idx": 4,
+          "assignment": "n = 100 (00000000 00000000 00000000 01100100)"
+        },
+        {
+          "trace_index": 2,
+          "path": "order.c",
+          "name": "main",
+          "line_idx": 5,
+          "assignment": null
+        }
+      ]
+    }
+  ],
+  "duration": 0.0,
+  "claims": [
+    {
+      "file": "order.c",
+      "function": "main",
+      "property_id": "main.assertion.1",
+      "status": "passed",
+      "line_number": 5,
+      "description": "loop invariant base case"
+    },
+    {
+      "file": "order.c",
+      "function": "main",
+      "property_id": "main.assertion.2",
+      "status": "not_checked",
+      "line_number": 5,
+      "description": "loop invariant inductive step"
+    },
+    {
+      "file": "order.c",
+      "function": "main",
+      "property_id": "main.assertion.3",
+      "status": "unknown",
+      "line_number": 6,
+      "description": "needs a stronger invariant (loop invariant too weak to prove this claim: the counterexample is against the havoc abstraction, not a reachable state of the program)"
+    },
+    {
+      "file": "order.c",
+      "function": "main",
+      "property_id": "main.assertion.4",
+      "status": "not_checked",
+      "line_number": 8,
+      "description": "fails"
+    }
+  ]
+}
