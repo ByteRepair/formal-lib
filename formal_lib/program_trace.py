@@ -1,7 +1,7 @@
 # Author: Yiannis Charalambous
 
 from pathlib import Path
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class ProgramTrace(BaseModel):
@@ -17,6 +17,12 @@ class ProgramTrace(BaseModel):
     """The name of the symbol pointed to by the trace, if applicable."""
     line_idx: int | None = Field(default=None)
     """The location of the trace (0-based). None exactly when ``path`` is."""
+
+    @model_validator(mode="after")
+    def _whole_location(self) -> "ProgramTrace":
+        if (self.path is None) != (self.line_idx is None):
+            raise ValueError("a trace has both a path and a line, or neither")
+        return self
 
 
 class CounterexampleProgramTrace(ProgramTrace):

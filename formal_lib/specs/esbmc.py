@@ -15,11 +15,12 @@ from formal_lib.specs.base import (
 from formal_lib.version import Version, VersionRange
 
 # A stack frame: "  <label> at <location>", label possibly with spaces
-# ("operator long"). The location is "file ..." or, when ESBMC has an empty
-# one for the call (a C++ static initialiser's constructor), nothing: "  G at ".
-# A frame ESBMC prints with no " at" (a nil location) is a bare label,
-# indistinguishable from a description line, so it is read as one.
-_FRAME_END = r" at(?: file [^\n]*|[ \t]*$)"
+# ("operator long"). ESBMC prints the location as its file, line, column and
+# function parts, each only when set, so it may be empty: "  G at " (a C++
+# static initialiser's constructor). A frame ESBMC prints with no " at " (a nil
+# location) is a bare label, indistinguishable from a description line, so it
+# is read as one.
+_FRAME_END = r" at (?:(?:file|line|column|function) [^\n]*)?$"
 _FRAME_LINE = r"[ \t]++[^\n]*" + _FRAME_END + r"\n"
 
 # Negative lookahead used at the start of a description-line capture.

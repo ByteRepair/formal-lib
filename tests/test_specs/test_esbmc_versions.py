@@ -3,6 +3,8 @@
 """ESBMC spec selection by version, and the frame-label fallback no real log
 shows. Parsing of real logs per version is in the regression samples."""
 
+from pathlib import Path
+
 import pytest
 
 from formal_lib import IssueSpecOutputParser
@@ -64,3 +66,37 @@ def test_deep_stack_of_empty_location_frames_parses() -> None:
     log = f"[Counterexample]\n\nViolated property:\n  file t.c line 1 column 1\nStack trace:\n{frames}  assertion x\n"
     issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
     assert (issue.error_type, len(issue.stack_trace)) == ("assertion x", 60)
+
+
+def test_description_ending_in_at_is_not_a_frame() -> None:
+    """ESBMC prints a frame's location after " at ", so a description that
+    merely ends in "at" stays the description."""
+    log = """[Counterexample]
+
+Violated property:
+  file t.c line 2 column 3 function f
+Stack trace:
+  f at file t.c line 1 column 1
+  value looked at
+  0
+"""
+    issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
+    assert (issue.error_type, issue.message) == ("value looked at", "0")
+    assert [frame.name for frame in issue.stack_trace] == ["f"]
+
+
+def test_frame_located_without_a_file_has_no_location() -> None:
+    """A location of only some of ESBMC's parts is no file and line, so the
+    frame is kept without one rather than dropped."""
+    log = """[Counterexample]
+
+Violated property:
+  file t.c line 2 column 3 function f
+Stack trace:
+  f at line 2 function f
+  main at file t.c line 9 column 1
+  assertion
+"""
+    issue = IssueSpecOutputParser(esbmc_spec).parse_output(log).issues[0]
+    assert issue.error_type == "assertion"
+    assert [(t.name, t.path) for t in issue.stack_trace] == [("main", Path("t.c")), ("f", None)]

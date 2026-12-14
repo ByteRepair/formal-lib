@@ -149,9 +149,9 @@ class IssueSpecOutputParser:
             name_match = re.search(spec.name, entry_text)
             name = name_match.group(1) if name_match and name_match.lastindex else None
             if not (path_match and line_idx_match):
-                # A stack frame may have no location; a counterexample state,
-                # or half a location, is malformed.
-                if not (path_match or line_idx_match or as_counterexample):
+                # A stack frame without a file and line is still a frame; a
+                # counterexample state without one is malformed.
+                if not as_counterexample:
                     traces.append(ProgramTrace(trace_index=trace_index, name=name))
                 continue
 

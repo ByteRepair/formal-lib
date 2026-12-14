@@ -30,7 +30,7 @@ def pretty_print(result: VerifierOutput) -> None:
         print(f"Type: {issue.error_type}")
         if issue.message:
             print(f"Message: {issue.message}")
-        if issue.stack_trace:
+        if issue.stack_trace and issue.file_path is not None:
             print(f"Location: {issue.file_path}:{issue.line_number}")
             if issue.function_name:
                 print(f"Function: {issue.function_name}")
