@@ -5,7 +5,6 @@ from pathlib import Path
 
 from pydantic import Field, BaseModel, SerializeAsAny
 
-from formal_lib.claim import Claim
 from formal_lib.program_trace import ProgramTrace
 from formal_lib.issue import Issue, VerifierIssue
 
@@ -28,20 +27,11 @@ class VerifierOutput(BaseModel):
     """Execution time in seconds."""
     hints: list[str] = Field(default_factory=list, exclude=True)
     """Hints explaining missing data (e.g. verifier flags needed). Display only."""
-    claims: list[Claim] = Field(default_factory=list)
-    """Every claim of the verifier's per-claim results table, when it prints one
-    and the spec reads it. ``successful`` is False unless every claim passed."""
 
     @property
     def issue_count(self) -> int:
         """Total number of issues found."""
         return len(self.issues)
-
-    @property
-    def unknown_claims(self) -> list[Claim]:
-        """The claims the verifier could neither prove nor refute. They have no
-        issue, so a consumer reading only ``issues`` must read these too."""
-        return [claim for claim in self.claims if claim.status == "unknown"]
 
     # Convenience methods
 
@@ -56,12 +46,12 @@ class VerifierOutput(BaseModel):
         return max(self.issues, key=lambda issue: issue.severity_level)
 
     @property
-    def error_line(self) -> int | None:
+    def error_line(self) -> int:
         """Returns the line number where the error occurred."""
         return self.issues[0].line_number
 
     @property
-    def error_line_idx(self) -> int | None:
+    def error_line_idx(self) -> int:
         """Returns the line index where the error occurred (0-based)."""
         return self.issues[0].line_index
 

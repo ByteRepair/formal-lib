@@ -16,11 +16,6 @@ from formal_lib.specs import SPECS, detect_spec, resolve_spec
 def pretty_print(result: VerifierOutput) -> None:
     status = "SUCCESS" if result.successful else "FAILURE"
     print(f"Verification: {status}")
-    for claim in result.unknown_claims:
-        print(
-            f"Unknown claim: {claim.file}:{claim.line_number} "
-            f"[{claim.property_id}] {claim.description}"
-        )
 
     if not result.issues:
         print("No issues found.")
@@ -35,7 +30,7 @@ def pretty_print(result: VerifierOutput) -> None:
         print(f"Type: {issue.error_type}")
         if issue.message:
             print(f"Message: {issue.message}")
-        if issue.stack_trace and issue.file_path is not None:
+        if issue.stack_trace:
             print(f"Location: {issue.file_path}:{issue.line_number}")
             if issue.function_name:
                 print(f"Function: {issue.function_name}")

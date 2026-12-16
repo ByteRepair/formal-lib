@@ -24,13 +24,10 @@ The following backends are supported:
 
 Each backend is parsed by a spec that declares which verifier versions it
 supports, as exact versions and/or inclusive version ranges (a missing bound
-means the range is unbounded on that side; the default is all versions). When a
-verifier changes its output format, a new spec is added for the new versions
+means the range is unbounded on that side; the default is all versions). When
+a verifier changes its output format, a new spec is added for the new versions
 alongside the old one. Within a backend, no two specs may support the same
-version (a spec conflict). The spec for a log is picked from the version in the
-verifier's banner, or the newest spec when the log has no banner. ESBMC has two:
-`esbmc_spec` for 8.7 and later, `esbmc_pre_8_7_spec` up to 8.6. Check for
-conflicts with:
+version (a spec conflict). Check this with:
 
 ```bash
 hatch run check-specs     # fails on any spec conflict
@@ -100,11 +97,6 @@ result = result.filter_traces(project_files)
 
 for issue in result.issues:
     print(f"[{issue.severity}] {issue.error_type}: {issue.message}")
-
-# A claim the verifier could neither prove nor refute has no issue: a run can
-# fail on one claim and leave another undecided.
-for claim in result.unknown_claims:
-    print(f"[unknown] {claim.property_id}: {claim.description}")
 ```
 
 ### Passing ESBMC output to LiteLLM

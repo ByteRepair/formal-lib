@@ -4,8 +4,6 @@
 
 import re
 
-from formal_lib.version import Version
-
 from .base import (
     AnnotatedPattern,
     CachePropertiesFn,
@@ -18,12 +16,12 @@ from .base import (
 )
 from .cbmc import cbmc_spec
 from .clang import clang_spec
-from .esbmc import esbmc_pre_8_7_spec, esbmc_spec
+from .esbmc import esbmc_spec
 from .kani import kani_spec
 from .pytest import pytest_spec
 
 SPECS: dict[str, list[IssueRegexSpec]] = {
-    "esbmc": [esbmc_spec, esbmc_pre_8_7_spec],
+    "esbmc": [esbmc_spec],
     # kani must precede cbmc: Kani's `--output-format old` output also carries a
     # `CBMC version` banner, so cbmc_spec.detect would otherwise claim it first.
     "kani": [kani_spec],
@@ -37,21 +35,14 @@ within a backend must not overlap (checked by ``hatch run check-specs``)."""
 
 
 def _first_detected(specs: list[IssueRegexSpec], output: str) -> IssueRegexSpec | None:
-    """First detect-matching spec, preferring one that supports the captured
-    version.
+    """First spec whose ``detect`` pattern matches the output, or None.
 
     The one definition of detect-matching, so auto-detection and backend-scoped
     resolution can never pick different specs for the same log."""
-    fallback: IssueRegexSpec | None = None
     for spec in specs:
-        match = re.search(spec.detect, output, re.MULTILINE) if spec.detect else None
-        if match is None:
-            continue
-        version = match.groupdict().get("version")
-        if version is None or spec.supports(Version.parse(version)):
+        if spec.detect and re.search(spec.detect, output, re.MULTILINE):
             return spec
-        fallback = fallback or spec
-    return fallback
+    return None
 
 
 def detect_spec(output: str) -> IssueRegexSpec:
@@ -85,7 +76,6 @@ __all__ = [
     "cbmc_spec",
     "clang_spec",
     "detect_spec",
-    "esbmc_pre_8_7_spec",
     "esbmc_spec",
     "format_match",
     "kani_spec",

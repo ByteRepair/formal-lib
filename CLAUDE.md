@@ -48,7 +48,6 @@ The library uses a **specification-driven regex parsing** pattern with three lay
 - `Issue` / `VerifierIssue` (`issue.py`) — error type, message, severity, stack trace; `VerifierIssue` adds counterexample traces
 - `ProgramTrace` / `CounterexampleProgramTrace` (`program_trace.py`) — file path, line number, function name; counterexample variant adds variable assignments
 - `VerifierOutput` (`verifier_output.py`) — result container with `successful` bool, issues list, convenience properties for primary issue access
-- `Claim` (`claim.py`) — one row of a verifier's per-claim results table, read through an optional `ClaimRegexSpec`; `VerifierOutput.claims` holds every row and `unknown_claims` the undecided ones, which have no issue. `successful` is False unless every claim passed.
 
 **CLI** (`__main__.py`) — reads from stdin or runs a command after `--`, selects spec via `--backend` (auto-detected when omitted), outputs in `pretty`/`json`/`json-compact` format.
 
@@ -63,4 +62,4 @@ The library uses a **specification-driven regex parsing** pattern with three lay
 
 Create a new `IssueRegexSpec` instance in `formal_lib/specs/`. The verdict defaults to "no error-severity issue"; add a `success` pattern (positive verdict line) and/or a `failure` pattern (forces failure) only if the backend needs one. Wrap any `block` pattern with `missing_hint("Needs --flag")(pattern)` when the verifier requires a specific flag for that data. Export it from `formal_lib/specs/__init__.py` and add it to the `SPECS` dict, which maps each backend name (the `--backend` choice in `__main__.py`) to a list of versioned specs.
 
-When a verifier changes its output format in a new version, add a second spec to the same backend's list (newest first) and constrain both specs' `versions` so their ranges don't overlap — `hatch run check-specs` fails on any same-backend overlap (a spec conflict). `resolve_spec` picks within a backend by trying each spec's `detect` pattern, falling back to the first listed. A `detect` pattern with a `(?P<version>...)` group captures the verifier's version from its banner, and the spec whose `versions` support it wins (ESBMC: `esbmc_spec` for 8.7+, `esbmc_pre_8_7_spec` up to 8.6).
+When a verifier changes its output format in a new version, add a second spec to the same backend's list (newest first) and constrain both specs' `versions` so their ranges don't overlap — `hatch run check-specs` fails on any same-backend overlap (a spec conflict). `resolve_spec` picks within a backend by trying each spec's `detect` pattern, falling back to the first listed.

@@ -1,7 +1,7 @@
 # Author: Yiannis Charalambous
 
 from pathlib import Path
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field
 
 
 class ProgramTrace(BaseModel):
@@ -9,20 +9,13 @@ class ProgramTrace(BaseModel):
 
     trace_index: int = Field()
     """The index position of this trace point in the trace stack."""
-    path: Path | None = Field(default=None)
+    path: Path = Field()
     """The source file of this trace. May not exist for compilation errors. May
-    not be relative as it may be a system file. None for a frame the verifier
-    printed without a location."""
+    not be relative as it may be a system file."""
     name: str | None = Field(default=None)
     """The name of the symbol pointed to by the trace, if applicable."""
-    line_idx: int | None = Field(default=None)
-    """The location of the trace (0-based). None exactly when ``path`` is."""
-
-    @model_validator(mode="after")
-    def _whole_location(self) -> "ProgramTrace":
-        if (self.path is None) != (self.line_idx is None):
-            raise ValueError("a trace has both a path and a line, or neither")
-        return self
+    line_idx: int = Field()
+    """The location of the trace (0-based)."""
 
 
 class CounterexampleProgramTrace(ProgramTrace):
@@ -38,7 +31,3 @@ class CounterexampleProgramTrace(ProgramTrace):
     assignments from the counterexample, e.g., 'dist = { 0, 0, 0, 0, 0 }' or
     'dist[0] = 2147483647 (01111111 11111111 11111111 11111111)'. May be None
     if the state has no assignment information."""
-
-    # A counterexample state always has a location.
-    path: Path = Field()
-    line_idx: int = Field()

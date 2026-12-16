@@ -16,8 +16,7 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 7,
-        "column_idx": 2,
-        "function_name": "main"
+        "column_idx": 2
       },
       "property_id": null,
       "claim_kind": null,
@@ -59,8 +58,7 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 3,
-        "column_idx": 20,
-        "function_name": "deref"
+        "column_idx": 20
       },
       "property_id": null,
       "claim_kind": null,
@@ -103,8 +101,7 @@
       "error_location": {
         "path": "mixed.c",
         "line_idx": 10,
-        "column_idx": 2,
-        "function_name": "main"
+        "column_idx": 2
       },
       "property_id": null,
       "claim_kind": null,
@@ -126,55 +123,5 @@
       ]
     }
   ],
-  "duration": 0.0,
-  "claims": [
-    {
-      "file": "mixed.c",
-      "function": "deref",
-      "property_id": "deref.assertion.1",
-      "status": "passed",
-      "line_number": 4,
-      "description": "dereference failure: Incorrect alignment when accessing data object"
-    },
-    {
-      "file": "mixed.c",
-      "function": "deref",
-      "property_id": "deref.null-pointer-dereference.1",
-      "status": "failed",
-      "line_number": 4,
-      "description": "dereference failure: NULL pointer"
-    },
-    {
-      "file": "mixed.c",
-      "function": "deref",
-      "property_id": "deref.array-bounds-violated.1",
-      "status": "passed",
-      "line_number": 4,
-      "description": "dereference failure: array bounds violated"
-    },
-    {
-      "file": "mixed.c",
-      "function": "main",
-      "property_id": "main.assertion.1",
-      "status": "failed",
-      "line_number": 8,
-      "description": "assertion x != 3"
-    },
-    {
-      "file": "mixed.c",
-      "function": "main",
-      "property_id": "main.array-bounds-violated.1",
-      "status": "passed",
-      "line_number": 11,
-      "description": "array bounds violated: array `a' lower bound"
-    },
-    {
-      "file": "mixed.c",
-      "function": "main",
-      "property_id": "main.array-bounds-violated.2",
-      "status": "failed",
-      "line_number": 11,
-      "description": "array bounds violated: array `a' upper bound"
-    }
-  ]
+  "duration": 0.0
 }
